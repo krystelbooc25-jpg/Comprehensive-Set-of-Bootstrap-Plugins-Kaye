@@ -1,0 +1,1976 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, shrink-to-fit=no">
+    <title>Visionary · UI/UX Portfolio</title>
+
+    <!-- Google Fonts: Poppins -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Bootstrap 5.3 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <!-- AOS Animation CSS -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+
+    <!-- FontAwesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* --- CORE COLOR PALETTE (Light Mode) --- */
+        :root {
+            --bs-primary: #0d1b2a;       /* Navy Blue */
+            --bs-secondary: #800000;     /* Maroon */
+            --bs-info: #00b4d8;          /* Teal (Accent) */
+            --bs-light: #f8f9fa;         /* Light Gray (Background) */
+            --bs-dark: #212529;          /* Charcoal (Text Dark) */
+            --bs-white: #ffffff;         /* White */
+            
+            --bs-body-font-family: 'Poppins', sans-serif;
+            --bs-body-bg: var(--bs-light);
+            --bs-body-color: var(--bs-dark);
+            
+            --card-bg: var(--bs-white);
+            --nav-bg: #0d1b2a;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            scroll-padding-top: 76px; 
+        }
+        
+        body {
+            transition: background-color 0.4s ease, color 0.4s ease;
+            overflow-x: hidden;
+        }
+
+        html, body {
+            overflow-x: hidden !important;
+            max-width: 100%;
+            width: 100%;
+            position: relative;
+        }
+
+        /* --- NAVBAR SMART SCROLL (Hide on scroll down) --- */
+        .navbar { 
+            background-color: var(--nav-bg); 
+            transition: transform 0.3s ease-in-out, background-color 0.4s; 
+        }
+        .navbar-hidden {
+            transform: translateY(-100%);
+        }
+        .navbar-brand { font-weight: 700; color: #fff !important; }
+        .nav-link { color: rgba(255,255,255,0.7) !important; font-weight: 500; transition: 0.3s; }
+        .nav-link:hover, .nav-link.active { color: var(--bs-info) !important; }
+
+        /* =========================================
+           FANTASTIC UNIQUE SPLASH SCREEN
+           ========================================= */
+        #preloader {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100vh;
+            background-color: var(--bs-primary); /* Deep Navy Blue */
+            display: flex; justify-content: center; align-items: center;
+            z-index: 9999; transition: opacity 0.8s ease, visibility 0.8s ease;
+        }
+
+        .loader-wrapper {
+            display: flex; flex-direction: column; align-items: center;
+        }
+
+        /* The Multi-Layered Orbits */
+        .loader-core {
+            position: relative; width: 100px; height: 100px; margin-bottom: 25px;
+        }
+        .orbit {
+            position: absolute; border-radius: 50%;
+            top: 50%; left: 50%; transform: translate(-50%, -50%);
+        }
+        
+        /* Outer Teal Ring */
+        .orbit-1 {
+            width: 100px; height: 100px;
+            border: 2px solid rgba(0, 180, 216, 0.1);
+            border-top: 2px solid var(--bs-info);
+            border-bottom: 2px solid var(--bs-info);
+            animation: spin 2s linear infinite;
+        }
+        
+        /* Middle Maroon Dashed Ring */
+        .orbit-2 {
+            width: 75px; height: 75px;
+            border: 2px dashed var(--bs-secondary);
+            animation: spin-reverse 4s linear infinite;
+        }
+        
+        /* Inner White Ring */
+        .orbit-3 {
+            width: 50px; height: 50px;
+            border: 2px solid rgba(255, 255, 255, 0.1);
+            border-left: 2px solid #ffffff;
+            animation: spin 1.5s cubic-bezier(0.68, -0.55, 0.265, 1.55) infinite;
+        }
+
+        /* Center Glowing Camera Icon */
+        .center-icon {
+            position: absolute; top: 50%; left: 50%;
+            transform: translate(-50%, -50%);
+            font-size: 22px; color: var(--bs-info);
+            animation: pulse-glow 2s ease-in-out infinite;
+        }
+
+        /* Cinematic Text Reveal */
+        .loader-text {
+            color: #ffffff; font-family: 'Poppins', sans-serif;
+            font-size: 1.2rem; font-weight: 600; letter-spacing: 8px;
+            text-transform: uppercase; margin-left: 8px; /* Offset for letter-spacing */
+            animation: text-glow 2s ease-in-out infinite;
+        }
+
+        /* Sleek Scanning Loading Line */
+        .loader-bar {
+            width: 140px; height: 2px;
+            background: rgba(255, 255, 255, 0.1);
+            margin-top: 15px; position: relative; overflow: hidden;
+            border-radius: 2px;
+        }
+        .loader-bar::after {
+            content: ''; position: absolute; left: -50%; top: 0;
+            height: 100%; width: 50%;
+            background: var(--bs-info);
+            box-shadow: 0 0 10px var(--bs-info);
+            animation: slide-bar 1.5s ease-in-out infinite;
+        }
+
+        /* Keyframes */
+        @keyframes spin { 100% { transform: translate(-50%, -50%) rotate(360deg); } }
+        @keyframes spin-reverse { 100% { transform: translate(-50%, -50%) rotate(-360deg); } }
+        @keyframes pulse-glow { 
+            0%, 100% { text-shadow: 0 0 5px rgba(0,180,216,0.5); transform: translate(-50%, -50%) scale(1); } 
+            50% { text-shadow: 0 0 20px rgba(0,180,216,1); transform: translate(-50%, -50%) scale(1.1); } 
+        }
+        @keyframes text-glow { 0%, 100% { opacity: 0.7; } 50% { opacity: 1; text-shadow: 0 0 10px rgba(0,180,216,0.8); } }
+        @keyframes slide-bar { 0% { left: -50%; } 100% { left: 100%; } }
+
+        .navbar.fixed-top { 
+            background-color: var(--nav-bg); 
+        }
+
+        /* 1. Hide the Navbar completely while Preloader is playing */
+        body:not(.loaded) .navbar.fixed-top {
+            transform: translateY(-100%);
+            opacity: 0;
+            transition: none !important; /* Forces it to stay hidden without glitching */
+        }
+
+        /* 2. The Fantastic Entrance Animation (Slow, luxurious drop) */
+        body.loaded .navbar.fixed-top {
+            transform: translateY(0);
+            opacity: 1;
+            transition: transform 1.2s cubic-bezier(0.16, 1, 0.3, 1), opacity 1.2s ease, background-color 0.4s;
+        }
+
+        /* 3. The Smart Scroll Hide (Faster slide up when scrolling down) */
+        body.loaded .navbar.fixed-top.navbar-hidden {
+            transform: translateY(-100%);
+            /* Switches to a faster animation when you are scrolling */
+            transition: transform 0.4s ease-in-out, background-color 0.4s; 
+        }
+
+        /* 1. Navbar Smooth Drop */
+        body:not(.loaded) #mainNav {
+            transform: translateY(-120%);
+            opacity: 0;
+        }
+        body.loaded #mainNav {
+            /* Drops down with a beautiful sleek deceleration */
+            transition: transform 1.2s cubic-bezier(0.16, 1, 0.3, 1), opacity 1.2s ease, background-color 0.4s;
+        }
+
+        /* 2. Initial Hidden States for Header */
+        body:not(.loaded) .hero-title-anim { opacity: 0; transform: scale(1.1); filter: blur(15px); letter-spacing: 25px; }
+        body:not(.loaded) .hero-sub-anim { opacity: 0; transform: translateY(40px); }
+        body:not(.loaded) .hero-btn-anim { opacity: 0; transform: scale(0.5); }
+
+        /* 3. The Sequential Triggers */
+        body.loaded .hero-title-anim {
+            animation: cinematicTitle 1.5s cubic-bezier(0.2, 0.8, 0.2, 1) 0.3s forwards;
+        }
+        body.loaded .hero-sub-anim {
+            animation: fadeUpSub 1s cubic-bezier(0.2, 0.8, 0.2, 1) 0.9s forwards;
+        }
+        body.loaded .hero-btn-anim {
+            /* Spring physics pop-in */
+            animation: popInBtn 1s cubic-bezier(0.34, 1.56, 0.64, 1) 1.3s forwards; 
+        }
+
+        /* 4. The Keyframes */
+        @keyframes cinematicTitle {
+            0% { opacity: 0; transform: scale(1.1); filter: blur(15px); letter-spacing: 25px; }
+            100% { opacity: 1; transform: scale(1); filter: blur(0); letter-spacing: normal; }
+        }
+        @keyframes fadeUpSub {
+            0% { opacity: 0; transform: translateY(40px); }
+            100% { opacity: 1; transform: translateY(0); }
+        }
+        @keyframes popInBtn {
+            0% { opacity: 0; transform: scale(0.5); }
+            100% { opacity: 1; transform: scale(1); }
+        }
+
+        /* --- HEADER CAROUSEL --- */
+        .carousel-header { height: 100vh; }
+        .carousel-item img {
+            height: 100vh; object-fit: cover; filter: brightness(0.4); 
+        }
+        .carousel-caption { bottom: 30%; text-align: center; }
+
+        /* --- CARDS & TYPOGRAPHY --- */
+        .card { 
+            background-color: var(--card-bg); border: none; border-radius: 12px; 
+            box-shadow: 0 5px 20px rgba(0,0,0,0.08); transition: transform 0.3s ease, background-color 0.4s; 
+        }
+        .card:hover { transform: translateY(-5px); }
+        .section-title { color: var(--bs-secondary); font-weight: 700; margin-bottom: 1rem; transition: color 0.4s; }
+
+        /* Plugin Cards - Make them clickable */
+        .plugin-card {
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        .plugin-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0,180,216,0.2);
+        }
+        .plugin-card:active {
+            transform: translateY(-5px);
+        }
+
+        /* --- GALLERY --- */
+        .gallery-item {
+            position: relative; overflow: hidden; border-radius: 10px;
+            cursor: pointer; box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+        .gallery-item img {
+            width: 100%; height: 250px; object-fit: cover; transition: transform 0.4s ease;
+        }
+        .gallery-item:hover img { transform: scale(1.1); }
+        
+        /* --- TABS (Fixed Visibility & Border) --- */
+        .nav-tabs .nav-link { 
+            color: var(--bs-secondary) !important; /* Forces Maroon color */
+            font-weight: 600; 
+            border: none !important;
+            margin: 0 5px;
+        }
+        
+        .nav-tabs .nav-link.active { 
+            background-color: var(--bs-info) !important; 
+            color: #ffffff !important; 
+            border-radius: 5px; 
+            border-color: var(--bs-info) !important;
+        }
+
+        /* --- TABS DARK MODE FIX (So text doesn't disappear) --- */
+        .dark-mode .nav-tabs .nav-link {
+            color: #e0e0e0 !important;
+            border-color: #555 !important;
+        }
+        .dark-mode .nav-tabs .nav-link.active {
+            color: #ffffff !important;
+            background-color: var(--bs-info) !important;
+            border-color: var(--bs-info) !important;
+        }
+
+        /* --- FOOTER --- */
+        footer { background-color: var(--bs-primary); color: rgba(255,255,255,0.7); }
+        footer a { color: var(--bs-info); transition: 0.3s; }
+        footer a:hover { color: #fff; }
+
+        /* =========================================
+           DARK MODE STYLES (Comprehensive Fix)
+           ========================================= */
+        .dark-mode {
+            --bs-body-bg: #121212;
+            --bs-body-color: #e0e0e0;
+            --card-bg: #1e1e1e;
+        }
+        
+        .dark-mode body {
+            background-color: var(--bs-body-bg);
+            color: var(--bs-body-color);
+        }
+
+        /* Background & Text Overrides */
+        .dark-mode .bg-light { background-color: #1a1a1a !important; }
+        .dark-mode .text-muted { color: #aaaaaa !important; }
+        .dark-mode .section-title { color: #ff6666 !important; }
+        .dark-mode .text-primary { color: #66b2ff !important; }
+        .dark-mode .text-dark { color: #e0e0e0 !important; }
+
+        .tooltip-inner {
+            background-color: var(--bs-info) !important;
+            color: #ffffff !important;
+            font-weight: 600 !important;
+            padding: 8px 12px !important;
+            box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.3);
+        }
+
+        /* Fix the little pointing arrow to match the Teal background */
+        .bs-tooltip-top .tooltip-arrow::before, 
+        .bs-tooltip-auto[data-popper-placement^=top] .tooltip-arrow::before {
+            border-top-color: var(--bs-info) !important;
+        }
+        .bs-tooltip-bottom .tooltip-arrow::before, 
+        .bs-tooltip-auto[data-popper-placement^=bottom] .tooltip-arrow::before {
+            border-bottom-color: var(--bs-info) !important;
+        }
+
+        /* Card Overrides */
+        .dark-mode .card { background-color: var(--card-bg) !important; border: 1px solid #333; }
+        .dark-mode .card * { color: #e0e0e0; }
+        .dark-mode .card .text-info { color: var(--bs-info) !important; }
+        
+        /* Accordion Overrides */
+        .dark-mode .accordion-item { background-color: #1e1e1e; border: 1px solid #333; }
+        .dark-mode .accordion-button { background-color: #2a2a2a; color: #fff; }
+        .dark-mode .accordion-button:not(.collapsed) { background-color: #0d1b2a; color: #00b4d8; }
+        .dark-mode .accordion-body { color: #e0e0e0; background-color: #1e1e1e; }
+
+        /* Form Inputs Overrides */
+        .dark-mode input, .dark-mode textarea {
+            background-color: #2a2a2a !important; color: #fff !important; border: 1px solid #444 !important;
+        }
+        .dark-mode input::placeholder, .dark-mode textarea::placeholder { color: #888 !important; }
+
+        /* Offcanvas & Dropdowns */
+        .dark-mode .offcanvas { background-color: #1e1e1e; color: #e0e0e0; }
+        .dark-mode .offcanvas-header { border-bottom: 1px solid #333 !important; }
+        .dark-mode .dropdown-menu { background-color: #2a2a2a; }
+        .dark-mode .dropdown-item { color: #e0e0e0; }
+        .dark-mode .dropdown-item:hover { background-color: #3a3a3a; color: #fff; }
+
+        .dark-mode .alert-info {
+            background-color: #0c2b36 !important;
+            color: #e0e0e0 !important;
+        }
+        
+        .dark-mode .alert-info.text-dark {
+            color: #e0e0e0 !important; 
+        }
+
+        .dark-mode .alert-info strong {
+            color: var(--bs-info) !important; 
+        }
+
+        .dark-mode .alert-info .btn-close {
+            filter: invert(1) grayscale(100%) brightness(200%);
+        }
+
+        .btn-theme-toggle {
+            width: 42px;
+            height: 42px;
+            padding: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+        }
+
+        /* =========================================
+           BACK TO TOP BUTTON
+           ========================================= */
+        #backToTopBtn {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 50px;
+            height: 50px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            z-index: 1040;
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(20px) scale(0.8);
+            transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+            border: none;
+        }
+
+        #backToTopBtn.show {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0) scale(1);
+        }
+
+        #backToTopBtn:hover {
+            background-color: var(--bs-primary);
+            color: var(--bs-info) !important;
+            transform: translateY(-5px) scale(1.1);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.2) !important;
+        }
+
+        @media (max-width: 768px) {
+            .carousel-caption h1.display-3 {
+                font-size: 2.2rem !important;
+                word-wrap: break-word;
+            }
+            .carousel-caption p.lead {
+                font-size: 1rem !important;
+                padding: 0 10px;
+            }
+            .carousel-caption {
+                bottom: 15%;
+            }
+            .btn-lg {
+                padding: 10px 30px !important;
+                font-size: 1rem !important;
+            }
+        }
+    </style>
+</head>
+
+<body data-bs-spy="scroll" data-bs-target="#mainNav">
+
+    <div id="preloader">
+        <div class="loader-wrapper">
+            <div class="loader-core">
+                <div class="orbit orbit-1"></div>
+                <div class="orbit orbit-2"></div>
+                <div class="orbit orbit-3"></div>
+                <i class="fas fa-camera-retro center-icon"></i>
+            </div>
+            <div class="loader-text">KRYSTEL KAYE</div>
+            <div class="loader-bar"></div>
+        </div>
+    </div>
+
+    <!-- A. NAVIGATION BAR -->
+    <nav id="mainNav" class="navbar navbar-expand-lg fixed-top shadow">
+        <div class="container">
+            <a class="navbar-brand" href="#home"><i class="fas fa-laptop-code me-2"></i>KRYSTEL KAYE</a>
+            <button class="navbar-toggler bg-light" type="button" data-bs-toggle="collapse" data-bs-target="#navbarContent">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarContent">
+                <ul class="navbar-nav ms-auto align-items-center">
+                    <li class="nav-item"><a class="nav-link" href="#home">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#about">About</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#portfolio">Portfolio</a></li>
+                    
+                    <!-- 5. DROPDOWN -->
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" id="servicesDropdown" role="button" data-bs-toggle="dropdown">Services</a>
+                        <ul class="dropdown-menu shadow">
+                            <li><a class="dropdown-item" href="#plugins">View Plugins</a></li>
+                            <li><a class="dropdown-item" href="#portfolio">Our Designs</a></li>
+                        </ul>
+                    </li>
+                    <li class="nav-item"><a class="nav-link" href="#plugins">Plugins Set</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#contact">Contact</a></li>
+                    
+                    <!-- Bonus: Dark Mode Toggle -->
+                      <li class="nav-item ms-lg-3 mt-3 mt-lg-0 d-flex align-items-center justify-content-center">
+                        <button id="darkModeToggle" class="btn btn-outline-info rounded-circle btn-theme-toggle shadow-sm" 
+                                data-bs-toggle="tooltip" data-bs-placement="bottom" title="Enable Dark Mode">
+                            <i class="fas fa-moon fs-5"></i>
+                        </button>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- B. HEADER SECTION (Carousel Header) -->
+    <header id="home" class="carousel slide carousel-fade carousel-header" data-bs-ride="carousel">
+        <div class="carousel-indicators">
+            <button type="button" data-bs-target="#home" data-bs-slide-to="0" class="active"></button>
+            <button type="button" data-bs-target="#home" data-bs-slide-to="1"></button>
+        </div>
+        <div class="carousel-inner h-100">
+       <!-- Slide 1 -->
+            <div class="carousel-item active h-100" data-bs-interval="4000">
+                <img src="images/web_optimized_1200x800_97kb.jpg" class="d-block w-100" alt="Workspace">
+                <div class="carousel-caption">
+                    <!-- Added hero-title-anim -->
+                    <h1 class="display-3 fw-bold text-info text-uppercase hero-title-anim">Bootstrap Mastery</h1>
+                    
+                    <!-- Added hero-sub-anim -->
+                    <p class="lead fs-4 mb-4 text-light hero-sub-anim">A completely responsive system showcasing robust UI/UX design.</p>
+                    
+                    <!-- Added hero-btn-anim -->
+                    <a href="#portfolio" class="btn btn-info btn-lg rounded-pill px-5 py-3 shadow-lg fw-bold text-white hero-btn-anim">View Our Work</a>
+                </div>
+            </div>
+            <!-- Slide 2 -->
+            <div class="carousel-item h-100" data-bs-interval="4000">
+                <img src="images/large_banner_1920x600_124kb.jpg" class="d-block w-100" alt="Design">
+                <div class="carousel-caption">
+                    <h1 class="display-3 fw-bold text-info text-uppercase">Creative Excellence</h1>
+                    <p class="lead fs-4 mb-4 text-light">We solve real-world problems through intuitive modern designs.</p>
+                    <a href="#contact" class="btn btn-primary btn-lg rounded-pill px-5 py-3 shadow-lg fw-bold text-white">Get in Touch</a>
+                </div>
+            </div>
+        </div>
+        <button class="carousel-control-prev" type="button" data-bs-target="#home" data-bs-slide="prev">
+            <span class="carousel-control-prev-icon"></span>
+        </button>
+        <button class="carousel-control-next" type="button" data-bs-target="#home" data-bs-slide="next">
+            <span class="carousel-control-next-icon"></span>
+        </button>
+    </header>
+
+    <!-- 1. ALERT -->
+    <div class="container mt-4">
+        <div class="alert alert-info alert-dismissible fade show shadow-sm border-0 border-start border-info border-5 text-dark" role="alert" data-aos="fade-right">
+            <i class="fas fa-bell me-2"></i>
+            <strong>System Notification:</strong> All 13 requested Bootstrap plugins are actively integrated into this layout!
+            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+        </div>
+    </div>
+
+    <!-- ABOUT SECTION -->
+    <section id="about" class="py-5">
+        <div class="container">
+            <div class="row align-items-center g-5">
+                <div class="col-lg-6" data-aos="fade-right">
+                    <h2 class="section-title">Who We Are</h2>
+                    <p class="mb-4 text-muted">We are a passionate team of developers pushing the boundaries of what is possible on the web using modern frameworks.</p>
+                    
+                    <!-- 4. COLLAPSE (Accordion) -->
+                    <div class="accordion shadow-sm" id="aboutAccordion">
+                        <div class="accordion-item border-0 mb-2 rounded">
+                            <h2 class="accordion-header">
+                                <button class="accordion-button collapsed rounded fw-bold text-primary" type="button" data-bs-toggle="collapse" data-bs-target="#collapseOne">
+                                    Our Mission
+                                </button>
+                            </h2>
+                            <div id="collapseOne" class="accordion-collapse collapse" data-bs-parent="#aboutAccordion">
+                                <div class="accordion-body">To deliver exceptional digital products that solve problems through beautiful design.</div>
+                            </div>
+                        </div>
+                        <div class="accordion-item border-0 mb-2 rounded">
+                            <h2 class="accordion-header">
+                                <button class="accordion-button collapsed rounded fw-bold text-primary" type="button" data-bs-toggle="collapse" data-bs-target="#collapseTwo">
+                                    Our Vision
+                                </button>
+                            </h2>
+                            <div id="collapseTwo" class="accordion-collapse collapse" data-bs-parent="#aboutAccordion">
+                                <div class="accordion-body">To be the global standard in creative UI/UX web solutions.</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 7. OFFCANVAS Trigger -->
+                    <button class="btn btn-primary mt-4 px-4 py-2" type="button" data-bs-toggle="offcanvas" data-bs-target="#historyOffcanvas">
+                        <i class="fas fa-history me-2"></i> Read Company History
+                    </button>
+                </div>
+                <div class="col-lg-6" data-aos="fade-left">
+                    <img src="images/7.png" alt="About Us" class="img-fluid rounded shadow-lg">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- PORTFOLIO / GALLERY -->
+    <section id="portfolio" class="py-5 bg-light">
+        <div class="container">
+            <div class="text-center mb-5" data-aos="fade-up">
+                <h2 class="section-title">Project Gallery</h2>
+                <p class="text-muted">Explore our beautifully curated high-resolution projects.</p>
+            </div>
+
+            <!-- 10. TAB -->
+            <ul class="nav nav-tabs justify-content-center mb-4 border-0" id="galleryTabs" role="tablist" data-aos="zoom-in">
+                <li class="nav-item" role="presentation">
+                    <button class="nav-link active shadow-sm mx-1" data-bs-toggle="tab" data-bs-target="#all">All Works</button>
+                </li>
+                <li class="nav-item" role="presentation">
+                    <button class="nav-link shadow-sm mx-1" data-bs-toggle="tab" data-bs-target="#nature">Nature</button>
+                </li>
+            </ul>
+
+            <div class="tab-content" id="galleryTabContent">
+                <!-- ALL WORKS TAB -->
+                <div class="tab-pane fade show active" id="all">
+                    <div class="row g-4">
+                        <!-- 12. TOOLTIP triggers -->
+                        <div class="col-lg-3 col-md-4 col-sm-6" data-aos="fade-up" data-aos-delay="50">
+                            <div class="gallery-item" data-bs-toggle="tooltip" title="Click to enlarge: Parrot" onclick="openModal('images/1.jpg')"><img src="images/1.jpg" alt="Img 1"></div>
+                        </div>
+                        <div class="col-lg-3 col-md-4 col-sm-6" data-aos="fade-up" data-aos-delay="100">
+                            <div class="gallery-item" data-bs-toggle="tooltip" title="Click to enlarge: Rose" onclick="openModal('images/2.jpg')"><img src="images/2.jpg" alt="Img 2"></div>
+                        </div>
+                        <div class="col-lg-3 col-md-4 col-sm-6" data-aos="fade-up" data-aos-delay="150">
+                            <div class="gallery-item" data-bs-toggle="tooltip" title="Click to enlarge: Color Palette" onclick="openModal('images/3.jpg')"><img src="images/3.jpg" alt="Img 3"></div>
+                        </div>
+                        <div class="col-lg-3 col-md-4 col-sm-6" data-aos="fade-up" data-aos-delay="200">
+                            <div class="gallery-item" data-bs-toggle="tooltip" title="Click to enlarge: Kids" onclick="openModal('images/4.jpeg')"><img src="images/4.jpeg" alt="Img 4"></div>
+                        </div>
+                        <div class="col-lg-4 col-md-4 col-sm-6" data-aos="fade-up" data-aos-delay="250">
+                            <div class="gallery-item" data-bs-toggle="tooltip" title="Click to enlarge: Workspace" onclick="openModal('images/7.png')"><img src="images/7.png" alt="Img 5"></div>
+                        </div>
+                        <div class="col-lg-4 col-md-4 col-sm-6" data-aos="fade-up" data-aos-delay="300">
+                            <div class="gallery-item" data-bs-toggle="tooltip" title="Click to enlarge: Mountains" onclick="openModal('images/8.jpg')"><img src="images/8.jpg" alt="Img 6"></div>
+                        </div>
+                        <div class="col-lg-4 col-md-4 col-sm-6" data-aos="fade-up" data-aos-delay="350">
+                            <div class="gallery-item" data-bs-toggle="tooltip" title="Click to enlarge: Forest" onclick="openModal('images/9.jpg')"><img src="images/9.jpg" alt="Img 7"></div>
+                        </div>
+                        <div class="col-lg-4 col-md-4 col-sm-6" data-aos="fade-up" data-aos-delay="400">
+                            <div class="gallery-item" data-bs-toggle="tooltip" title="Click to enlarge: Sketch" onclick="openModal('images/10.jpg')"><img src="images/10.jpg" alt="Img 8"></div>
+                        </div>
+                        <div class="col-lg-4 col-md-4 col-sm-6" data-aos="fade-up" data-aos-delay="450">
+                            <div class="gallery-item" data-bs-toggle="tooltip" title="Click to enlarge: Gradient Banner" onclick="openModal('images/large_banner_1920x600_124kb.jpg')"><img src="images/large_banner_1920x600_124kb.jpg" alt="Img 9"></div>
+                        </div>
+                        <div class="col-lg-4 col-md-4 col-sm-6" data-aos="fade-up" data-aos-delay="500">
+                            <div class="gallery-item" data-bs-toggle="tooltip" title="Click to enlarge: Web Design" onclick="openModal('images/web_optimized_1200x800_97kb.jpg')"><img src="images/web_optimized_1200x800_97kb.jpg" alt="Img 10"></div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- NATURE TAB -->
+                <div class="tab-pane fade" id="nature">
+                    <div class="row g-4 justify-content-center">
+                        <div class="col-lg-4 col-md-6"><div class="gallery-item" onclick="openModal('images/1.jpg')"><img src="images/1.jpg" alt="Nature 1"></div></div>
+                        <div class="col-lg-4 col-md-6"><div class="gallery-item" onclick="openModal('images/2.jpg')"><img src="images/2.jpg" alt="Nature 2"></div></div>
+                        <div class="col-lg-4 col-md-6"><div class="gallery-item" onclick="openModal('images/8.jpg')"><img src="images/8.jpg" alt="Nature 3"></div></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- COMPREHENSIVE SET OF PLUGINS SECTION -->
+    <section id="plugins" class="py-5">
+        <div class="container">
+            <div class="text-center mb-5" data-aos="fade-up">
+                <h2 class="section-title">Comprehensive Set of Plugins</h2>
+                <p class="text-muted">Click on any plugin card to see it in action!</p>
+            </div>
+            
+            <div class="row g-4 text-center">
+                <div class="col-md-3 col-6" data-aos="zoom-in">
+                    <div class="card p-3 h-100 plugin-card" onclick="Plugins.Alert.demo()" data-plugin="alert">
+                        <i class="fas fa-exclamation-triangle fa-2x mb-2 text-info"></i>
+                        <h5 class="fw-bold text-dark">1. Alert</h5>
+                        <small class="text-muted">Click to demo</small>
+                    </div>
+                </div>
+                <div class="col-md-3 col-6" data-aos="zoom-in" data-aos-delay="50">
+                    <div class="card p-3 h-100 plugin-card" onclick="Plugins.Button.demo()" data-plugin="button">
+                        <i class="fas fa-hand-pointer fa-2x mb-2 text-info"></i>
+                        <h5 class="fw-bold text-dark">2. Button</h5>
+                        <small class="text-muted">Click to demo</small>
+                    </div>
+                </div>
+                <div class="col-md-3 col-6" data-aos="zoom-in" data-aos-delay="100">
+                    <div class="card p-3 h-100 plugin-card" onclick="Plugins.Carousel.demo()" data-plugin="carousel">
+                        <i class="fas fa-images fa-2x mb-2 text-info"></i>
+                        <h5 class="fw-bold text-dark">3. Carousel</h5>
+                        <small class="text-muted">Click to demo</small>
+                    </div>
+                </div>
+                <div class="col-md-3 col-6" data-aos="zoom-in" data-aos-delay="150">
+                    <div class="card p-3 h-100 plugin-card" onclick="Plugins.Collapse.demo()" data-plugin="collapse">
+                        <i class="fas fa-compress-alt fa-2x mb-2 text-info"></i>
+                        <h5 class="fw-bold text-dark">4. Collapse</h5>
+                        <small class="text-muted">Click to demo</small>
+                    </div>
+                </div>
+                <div class="col-md-3 col-6" data-aos="zoom-in" data-aos-delay="200">
+                    <div class="card p-3 h-100 plugin-card" onclick="Plugins.Dropdown.demo()" data-plugin="dropdown">
+                        <i class="fas fa-caret-down fa-2x mb-2 text-info"></i>
+                        <h5 class="fw-bold text-dark">5. Dropdown</h5>
+                        <small class="text-muted">Click to demo</small>
+                    </div>
+                </div>
+                <div class="col-md-3 col-6" data-aos="zoom-in" data-aos-delay="250">
+                    <div class="card p-3 h-100 plugin-card" onclick="Plugins.Modal.demo()" data-plugin="modal">
+                        <i class="fas fa-window-maximize fa-2x mb-2 text-info"></i>
+                        <h5 class="fw-bold text-dark">6. Modal</h5>
+                        <small class="text-muted">Click to demo</small>
+                    </div>
+                </div>
+                <div class="col-md-3 col-6" data-aos="zoom-in" data-aos-delay="300">
+                    <div class="card p-3 h-100 plugin-card" onclick="Plugins.Offcanvas.demo()" data-plugin="offcanvas">
+                        <i class="fas fa-columns fa-2x mb-2 text-info"></i>
+                        <h5 class="fw-bold text-dark">7. Offcanvas</h5>
+                        <small class="text-muted">Click to demo</small>
+                    </div>
+                </div>
+                <div class="col-md-3 col-6" data-aos="zoom-in" data-aos-delay="350">
+                    <div class="card p-3 h-100 plugin-card" onclick="Plugins.Popover.demo()" data-plugin="popover">
+                        <i class="fas fa-comment fa-2x mb-2 text-info"></i>
+                        <h5 class="fw-bold text-dark">8. Popover</h5>
+                        <small class="text-muted">Click to demo</small>
+                    </div>
+                </div>
+                <div class="col-md-3 col-6" data-aos="zoom-in" data-aos-delay="400">
+                    <div class="card p-3 h-100 plugin-card" onclick="Plugins.Scrollspy.demo()" data-plugin="scrollspy">
+                        <i class="fas fa-eye fa-2x mb-2 text-info"></i>
+                        <h5 class="fw-bold text-dark">9. Scrollspy</h5>
+                        <small class="text-muted">Click to demo</small>
+                    </div>
+                </div>
+                <div class="col-md-3 col-6" data-aos="zoom-in" data-aos-delay="450">
+                    <div class="card p-3 h-100 plugin-card" onclick="Plugins.Tab.demo()" data-plugin="tab">
+                        <i class="fas fa-folder fa-2x mb-2 text-info"></i>
+                        <h5 class="fw-bold text-dark">10. Tab</h5>
+                        <small class="text-muted">Click to demo</small>
+                    </div>
+                </div>
+                <div class="col-md-3 col-6" data-aos="zoom-in" data-aos-delay="500">
+                    <div class="card p-3 h-100 plugin-card" onclick="Plugins.Toast.demo()" data-plugin="toast">
+                        <i class="fas fa-bread-slice fa-2x mb-2 text-info"></i>
+                        <h5 class="fw-bold text-dark">11. Toast</h5>
+                        <small class="text-muted">Click to demo</small>
+                    </div>
+                </div>
+                <div class="col-md-3 col-6" data-aos="zoom-in" data-aos-delay="550">
+                    <div class="card p-3 h-100 plugin-card" onclick="Plugins.Tooltip.demo()" data-plugin="tooltip">
+                        <i class="fas fa-info-circle fa-2x mb-2 text-info"></i>
+                        <h5 class="fw-bold text-dark">12. Tooltip</h5>
+                        <small class="text-muted">Click to demo</small>
+                    </div>
+                </div>
+            </div>
+            <div class="row justify-content-center mt-4">
+                <div class="col-md-4 col-8" data-aos="zoom-in" data-aos-delay="600">
+                    <div class="card p-3 text-center h-100 border-info border-2 shadow-lg plugin-card" onclick="Plugins.Preloader.demo()">
+                        <i class="fas fa-spinner fa-2x mb-2 text-info"></i>
+                        <h5 class="fw-bold text-dark">13. Pre-loader</h5>
+                        <small class="text-muted">Click to demo</small>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+<!-- E. CONTACT / FOOTER SECTION - MODERN REDESIGN WITH DARK MODE -->
+<section id="contact" class="py-5 position-relative overflow-hidden" style="background: linear-gradient(135deg, #f5f7fa 0%, #e9ecef 100%);">
+    <!-- Dark mode background override -->
+    <style>
+        /* Dark Mode Contact Section */
+        .dark-mode #contact {
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%) !important;
+        }
+        
+        .dark-mode #contact .badge.bg-info {
+            background: rgba(0, 180, 216, 0.2) !important;
+            color: #4ecdc4 !important;
+        }
+        
+        .dark-mode #contact .card[style*="background: rgba(255,255,255,0.95)"] {
+            background: rgba(30, 35, 48, 0.95) !important;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255,255,255,0.05);
+        }
+        
+        .dark-mode #contact .card-header-gradient {
+            background: linear-gradient(45deg, #1e3a6b, #0d1b2a) !important;
+        }
+        
+        .dark-mode #contact .form-control.bg-light {
+            background: #252a3a !important;
+            color: #e0e0e0 !important;
+            border: 1px solid rgba(255,255,255,0.05) !important;
+        }
+        
+        .dark-mode #contact .form-control.bg-light:focus {
+            background: #2a3042 !important;
+            border-color: var(--bs-info) !important;
+            box-shadow: 0 0 0 0.25rem rgba(0, 180, 216, 0.25);
+        }
+        
+        .dark-mode #contact .form-floating label {
+            color: #aaa !important;
+        }
+        
+        .dark-mode #contact .form-floating .form-control:focus ~ label,
+        .dark-mode #contact .form-floating .form-control:not(:placeholder-shown) ~ label {
+            color: var(--bs-info) !important;
+        }
+        
+        .dark-mode #contact .card[style*="background: white"] {
+            background: #252a3a !important;
+            border: 1px solid rgba(255,255,255,0.05);
+        }
+        
+        .dark-mode #contact .card[style*="background: white"] .text-primary {
+            color: #80c4ff !important;
+        }
+        
+        .dark-mode #contact .card[style*="background: white"] .text-muted {
+            color: #aaa !important;
+        }
+        
+        .dark-mode #contact .icon-box.bg-info.bg-opacity-10 {
+            background: rgba(0, 180, 216, 0.15) !important;
+        }
+        
+        .dark-mode #contact .icon-box.bg-info.bg-opacity-10 i {
+            color: #4ecdc4 !important;
+        }
+        
+        /* Newsletter Card Dark Mode */
+        .dark-mode #contact .card[style*="background: linear-gradient(135deg, var(--bs-primary), #1e3a6b)"] {
+            background: linear-gradient(135deg, #1a2a3a, #0f1a2f) !important;
+            border: 1px solid rgba(255,255,255,0.05);
+        }
+        
+        .dark-mode #contact .text-white-50 {
+            color: rgba(255,255,255,0.6) !important;
+        }
+        
+        .dark-mode #contact .input-group .form-control {
+            background: #252a3a !important;
+            color: #e0e0e0 !important;
+            border: 1px solid rgba(255,255,255,0.05) !important;
+        }
+        
+        .dark-mode #contact .input-group .form-control::placeholder {
+            color: #888 !important;
+        }
+        
+        /* Background blur elements dark mode */
+        .dark-mode #contact .position-absolute.bg-info,
+        .dark-mode #contact .position-absolute.bg-primary {
+            opacity: 0.05 !important;
+        }
+        
+        /* Section text dark mode */
+        .dark-mode #contact h2.text-primary {
+            color: #80c4ff !important;
+        }
+        
+        .dark-mode #contact .text-muted {
+            color: #aaa !important;
+        }
+        
+        /* Popover dark mode */
+        .dark-mode #contact .btn-link .text-info {
+            color: #4ecdc4 !important;
+        }
+        
+        /* Submit button dark mode hover */
+        .dark-mode #contact .btn-info {
+            background: #0088a3 !important;
+            border-color: #0088a3 !important;
+        }
+        
+        .dark-mode #contact .btn-info:hover {
+            background: #0099b0 !important;
+            border-color: #0099b0 !important;
+        }
+        
+        /* Card hover effects dark mode */
+        .dark-mode #contact .card:hover {
+            box-shadow: 0 20px 30px rgba(0, 0, 0, 0.3) !important;
+        }
+    </style>
+
+    <!-- Modern Background Elements - with dark mode support -->
+    <div class="position-absolute top-0 start-0 w-100 h-100 opacity-10 dark-mode-opacity">
+        <div class="position-absolute top-0 start-0 w-25 h-25 bg-info rounded-circle filter-blur-5" style="transform: translate(-30%, -30%);"></div>
+        <div class="position-absolute bottom-0 end-0 w-50 h-50 bg-primary rounded-circle filter-blur-5" style="transform: translate(20%, 20%);"></div>
+    </div>
+    
+    <div class="container position-relative">
+        <!-- Section Header -->
+        <div class="text-center mb-5" data-aos="fade-up">
+            <span class="badge bg-info bg-opacity-10 text-info px-4 py-2 rounded-pill mb-3 dark-mode-badge">✨ Get in Touch</span>
+            <h2 class="display-5 fw-bold text-primary mb-3 dark-mode-heading">Let's Create Something Amazing</h2>
+            <p class="text-muted col-lg-6 mx-auto dark-mode-text">Have a project in mind? We'd love to hear about it. Send us a message and we'll respond within 24 hours.</p>
+        </div>
+
+        <div class="row g-5 align-items-stretch">
+            <!-- Contact Form - Modern Card Design -->
+            <div class="col-lg-7" data-aos="fade-right">
+                <div class="card border-0 shadow-lg h-100 overflow-hidden modern-card" style="border-radius: 24px; backdrop-filter: blur(10px); background: rgba(255,255,255,0.95);">
+                    <!-- Form Header with Gradient -->
+                    <div class="p-4 card-header-gradient" style="background: linear-gradient(45deg, var(--bs-primary), #1a3a5f);">
+                        <div class="d-flex align-items-center text-white">
+                            <div class="icon-box bg-white bg-opacity-20 p-3 rounded-circle me-3 floating-icon">
+                                <i class="fas fa-paper-plane fs-4 text-white"></i>
+                            </div>
+                            <div>
+                                <h3 class="fw-bold mb-1">Send us a Message</h3>
+                                <p class="mb-0 opacity-75">We're here to help and answer any questions</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="card-body p-5">
+                        <form id="contactForm" class="needs-validation" novalidate>
+                            <div class="row g-4">
+                                <!-- Name Input with Floating Label -->
+                                <div class="col-md-6">
+                                    <div class="form-floating">
+                                        <input type="text" class="form-control border-0 bg-light dark-mode-input" id="name"  required style="border-radius: 12px; min-height: 60px;">
+                                        <label for="name" class="fw-semibold text-secondary dark-mode-label">
+                                            <i class="fas fa-user me-2 text-info"></i>Your Name
+                                        </label>
+                                    </div>
+                                </div>
+                                
+                                <!-- Email Input with Floating Label -->
+                                <div class="col-md-6">
+                                    <div class="form-floating position-relative">
+                                        <input type="email" class="form-control border-0 bg-light dark-mode-input" id="email"  required style="border-radius: 12px; min-height: 60px;">
+                                        <label for="email" class="fw-semibold text-secondary dark-mode-label">
+                                            <i class="fas fa-envelope me-2 text-info"></i>Email Address
+                                        </label>
+                                        <!-- Modern Popover Trigger -->
+                                        <button type="button" class="btn btn-link position-absolute end-0 top-50 translate-middle-y me-3 p-0" 
+                                                data-bs-toggle="popover" data-bs-trigger="hover focus" 
+                                                data-bs-placement="top" data-bs-content="We respect your privacy. No spam ever.">
+                                            <i class="fas fa-question-circle text-info dark-mode-icon"></i>
+                                        </button>
+                                    </div>
+                                </div>
+                                
+                                <!-- Subject Input -->
+                                <div class="col-12">
+                                    <div class="form-floating">
+                                        <input type="text" class="form-control border-0 bg-light dark-mode-input" id="subject"  style="border-radius: 12px; min-height: 60px;">
+                                        <label for="subject" class="fw-semibold text-secondary dark-mode-label">
+                                            <i class="fas fa-tag me-2 text-info"></i>Subject (Optional)
+                                        </label>
+                                    </div>
+                                </div>
+                                
+                                <!-- Message Textarea -->
+                                <div class="col-12">
+                                    <div class="form-floating">
+                                        <textarea class="form-control border-0 bg-light dark-mode-input" id="message"  style="height: 150px; border-radius: 12px;" required></textarea>
+                                        <label for="message" class="fw-semibold text-secondary dark-mode-label">
+                                            <i class="fas fa-comment me-2 text-info"></i>Your Message
+                                        </label>
+                                    </div>
+                                </div>
+                                
+                                <!-- Submit Button -->
+                                <div class="col-12 mt-4">
+                                    <button type="submit" class="btn btn-info text-white w-100 py-3 fw-bold position-relative overflow-hidden submit-btn" 
+                                            style="border-radius: 12px; transition: all 0.3s;" id="submitBtn">
+                                        <span class="position-relative z-1">
+                                            <i class="fas fa-paper-plane me-2"></i>Send Message
+                                            <i class="fas fa-arrow-right ms-2"></i>
+                                        </span>
+                                        <div class="position-absolute top-0 start-0 w-100 h-100 bg-primary opacity-0 hover-overlay"></div>
+                                    </button>
+                                </div>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right Side - Modern Info Cards -->
+            <div class="col-lg-5" data-aos="fade-left" data-aos-delay="200">
+                <div class="d-flex flex-column h-100 gap-4">
+                    <!-- Newsletter Card -->
+                    <div class="card border-0 shadow-lg overflow-hidden newsletter-card" style="border-radius: 24px; background: linear-gradient(135deg, var(--bs-primary), #1e3a6b);">
+                        <div class="card-body p-5">
+                            <div class="text-center mb-4">
+                                <div class="icon-box bg-info bg-opacity-20 p-3 rounded-circle mx-auto mb-3 floating-icon" style="width: 70px; height: 70px; display: flex; align-items: center; justify-content: center;">
+                                    <i class="fas fa-newspaper fs-2 text-white"></i>
+                                </div>
+                                <h3 class="fw-bold text-white mb-2">Stay Updated</h3>
+                                <p class="text-white-50 mb-0 dark-mode-text-light">Subscribe to our newsletter for the latest insights</p>
+                            </div>
+                            
+                            <div class="input-group mb-3 shadow-sm">
+                                <input type="email" class="form-control border-0 py-3 dark-mode-input" placeholder="Your email address" id="newsletterEmail" style="border-radius: 12px 0 0 12px;">
+                                <button class="btn btn-info px-4 fw-bold text-white subscribe-btn" type="button" id="newsletterBtn" style="border-radius: 0 12px 12px 0;">
+                                    <i class="fas fa-bell me-2"></i>Subscribe
+                                </button>
+                            </div>
+                            <p class="text-white-50 small mb-0 dark-mode-text-light">
+                                <i class="fas fa-shield-alt me-1"></i>No spam, unsubscribe anytime.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Contact Info Cards -->
+                    <div class="row g-3">
+                        <div class="col-md-6">
+                            <div class="card border-0 shadow-sm h-100 info-card" style="border-radius: 20px; background: white;">
+                                <div class="card-body p-4">
+                                    <div class="icon-box bg-info bg-opacity-10 p-3 rounded-circle mb-3 floating-icon" style="width: 55px; height: 55px; display: flex; align-items: center; justify-content: center;">
+                                        <i class="fas fa-map-marker-alt fs-4 text-info"></i>
+                                    </div>
+                                    <h5 class="fw-bold text-primary mb-2 dark-mode-card-title">Visit Us</h5>
+                                    <p class="text-muted mb-0 dark-mode-card-text">123 Creative Studio Blvd<br>Design City, DC 12345</p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="col-md-6">
+                            <div class="card border-0 shadow-sm h-100 info-card" style="border-radius: 20px; background: white;">
+                                <div class="card-body p-4">
+                                    <div class="icon-box bg-info bg-opacity-10 p-3 rounded-circle mb-3 floating-icon" style="width: 55px; height: 55px; display: flex; align-items: center; justify-content: center;">
+                                        <i class="fas fa-phone-alt fs-4 text-info"></i>
+                                    </div>
+                                    <h5 class="fw-bold text-primary mb-2 dark-mode-card-title">Call Us</h5>
+                                    <p class="text-muted mb-0 dark-mode-card-text">+1 (555) 123-4567<br>Mon-Fri 9am-6pm</p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="col-12">
+                            <div class="card border-0 shadow-sm info-card" style="border-radius: 20px; background: white;">
+                                <div class="card-body p-4">
+                                    <div class="d-flex align-items-center">
+                                        <div class="icon-box bg-info bg-opacity-10 p-3 rounded-circle me-3 floating-icon" style="width: 55px; height: 55px; display: flex; align-items: center; justify-content: center;">
+                                            <i class="fas fa-clock fs-4 text-info"></i>
+                                        </div>
+                                        <div>
+                                            <h5 class="fw-bold text-primary mb-1 dark-mode-card-title">Business Hours</h5>
+                                            <p class="text-muted mb-0 dark-mode-card-text">Monday - Friday: 9:00 AM - 6:00 PM</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Modern Footer with Dark Mode -->
+<footer class="position-relative" style="background: linear-gradient(135deg, #0a1929 0%, #0d1b2a 100%);">
+    <style>
+        /* Footer Dark Mode - already dark, but ensure elements are visible */
+        .dark-mode footer {
+            background: linear-gradient(135deg, #0a0f1a 0%, #0d1a25 100%) !important;
+        }
+        
+        .dark-mode footer .text-white-50 {
+            color: rgba(255,255,255,0.5) !important;
+        }
+        
+        .dark-mode footer .border-white {
+            border-color: rgba(255,255,255,0.05) !important;
+        }
+        
+        .dark-mode footer .bg-white.bg-opacity-10 {
+            background: rgba(255,255,255,0.05) !important;
+        }
+        
+        .dark-mode footer .form-control {
+            background: rgba(0,0,0,0.3) !important;
+            color: #fff !important;
+            border-color: rgba(255,255,255,0.1) !important;
+        }
+        
+        .dark-mode footer .form-control::placeholder {
+            color: #888 !important;
+        }
+        
+        .dark-mode footer .hover-link:hover {
+            color: var(--bs-info) !important;
+        }
+        
+        /* Social links dark mode */
+        .dark-mode footer .social-link .icon-box {
+            background: rgba(255,255,255,0.1) !important;
+        }
+        
+        .dark-mode footer .social-link:hover .icon-box {
+            background: var(--bs-info) !important;
+        }
+        
+        .dark-mode footer .social-link:hover i {
+            color: white !important;
+        }
+    </style>
+
+    <!-- Animated Wave Background -->
+    <div class="position-absolute top-0 start-0 w-100 overflow-hidden" style="transform: translateY(-98%);">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 320" preserveAspectRatio="none" style="width: 100%; height: 60px;">
+            <path fill="#0d1b2a" fill-opacity="1" d="M0,96L48,112C96,128,192,160,288,160C384,160,480,128,576,122.7C672,117,768,139,864,154.7C960,171,1056,181,1152,170.7C1248,160,1344,128,1392,112L1440,96L1440,320L1392,320C1344,320,1248,320,1152,320C1056,320,960,320,864,320C768,320,672,320,576,320C480,320,384,320,288,320C192,320,96,320,48,320L0,320Z"></path>
+        </svg>
+    </div>
+    
+    <div class="container position-relative pt-5">
+        <div class="row g-4 py-5">
+            <!-- Company Info -->
+            <div class="col-lg-4">
+                <div class="d-flex align-items-center mb-4">
+                    <div class="icon-box bg-info p-3 rounded-3 me-3 floating-icon" style="background: linear-gradient(45deg, var(--bs-info), #4ecdc4);">
+                        <i class="fas fa-laptop-code fs-3 text-white"></i>
+                    </div>
+                    <h4 class="fw-bold text-white mb-0">KRYSTEL KAYE</h4>
+                </div>
+                <p class="text-white-50 mb-4 dark-mode-text">Crafting digital experiences that inspire and innovate. We bring your ideas to life with cutting-edge technology and stunning design.</p>
+                
+                <!-- Social Links with Modern Hover -->
+                <div class="d-flex gap-2">
+                    <a href="#" class="social-link" data-bs-toggle="tooltip" title="Facebook">
+                        <div class="icon-box bg-white bg-opacity-10 p-2 rounded-circle social-icon" style="width: 40px; height: 40px; display: flex; align-items: center; justify-content: center; transition: all 0.3s;">
+                            <i class="fab fa-facebook-f text-white"></i>
+                        </div>
+                    </a>
+                    <a href="#" class="social-link" data-bs-toggle="tooltip" title="Twitter">
+                        <div class="icon-box bg-white bg-opacity-10 p-2 rounded-circle social-icon" style="width: 40px; height: 40px; display: flex; align-items: center; justify-content: center; transition: all 0.3s;">
+                            <i class="fab fa-twitter text-white"></i>
+                        </div>
+                    </a>
+                    <a href="#" class="social-link" data-bs-toggle="tooltip" title="LinkedIn">
+                        <div class="icon-box bg-white bg-opacity-10 p-2 rounded-circle social-icon" style="width: 40px; height: 40px; display: flex; align-items: center; justify-content: center; transition: all 0.3s;">
+                            <i class="fab fa-linkedin-in text-white"></i>
+                        </div>
+                    </a>
+                    <a href="#" class="social-link" data-bs-toggle="tooltip" title="Instagram">
+                        <div class="icon-box bg-white bg-opacity-10 p-2 rounded-circle social-icon" style="width: 40px; height: 40px; display: flex; align-items: center; justify-content: center; transition: all 0.3s;">
+                            <i class="fab fa-instagram text-white"></i>
+                        </div>
+                    </a>
+                </div>
+            </div>
+            
+            <!-- Quick Links -->
+            <div class="col-lg-2 col-md-4">
+                <h5 class="text-white fw-bold mb-4">Quick Links</h5>
+                <ul class="list-unstyled">
+                    <li class="mb-2"><a href="#home" class="text-white-50 text-decoration-none hover-link"><i class="fas fa-chevron-right me-2 small"></i>Home</a></li>
+                    <li class="mb-2"><a href="#about" class="text-white-50 text-decoration-none hover-link"><i class="fas fa-chevron-right me-2 small"></i>About</a></li>
+                    <li class="mb-2"><a href="#portfolio" class="text-white-50 text-decoration-none hover-link"><i class="fas fa-chevron-right me-2 small"></i>Portfolio</a></li>
+                    <li class="mb-2"><a href="#plugins" class="text-white-50 text-decoration-none hover-link"><i class="fas fa-chevron-right me-2 small"></i>Plugins</a></li>
+                    <li class="mb-2"><a href="#contact" class="text-white-50 text-decoration-none hover-link"><i class="fas fa-chevron-right me-2 small"></i>Contact</a></li>
+                </ul>
+            </div>
+            
+            <!-- Services -->
+            <div class="col-lg-3 col-md-4">
+                <h5 class="text-white fw-bold mb-4">Our Services</h5>
+                <ul class="list-unstyled">
+                    <li class="mb-2"><span class="text-white-50"><i class="fas fa-paint-brush me-2 text-info"></i>UI/UX Design</span></li>
+                    <li class="mb-2"><span class="text-white-50"><i class="fas fa-code me-2 text-info"></i>Web Development</span></li>
+                    <li class="mb-2"><span class="text-white-50"><i class="fas fa-mobile-alt me-2 text-info"></i>Mobile Apps</span></li>
+                    <li class="mb-2"><span class="text-white-50"><i class="fas fa-chart-line me-2 text-info"></i>Digital Strategy</span></li>
+                    <li class="mb-2"><span class="text-white-50"><i class="fas fa-search me-2 text-info"></i>SEO Optimization</span></li>
+                </ul>
+            </div>
+            
+            <!-- Newsletter Mini -->
+            <div class="col-lg-3 col-md-4">
+                <h5 class="text-white fw-bold mb-4">Newsletter</h5>
+                <p class="text-white-50 small mb-3 dark-mode-text">Get the latest updates and insights delivered to your inbox.</p>
+                <div class="input-group">
+                    <input type="email" class="form-control bg-white bg-opacity-10 border-0 text-white dark-mode-footer-input" placeholder="Your email" style="backdrop-filter: blur(5px);">
+                    <button class="btn btn-info px-3 footer-subscribe-btn" type="button">
+                        <i class="fas fa-paper-plane"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Footer Bottom -->
+        <div class="row py-4 border-top border-white border-opacity-10">
+            <div class="col-md-6 text-center text-md-start">
+                <p class="text-white-50 small mb-0 dark-mode-text">&copy; 2026 Visionary Systems. All rights reserved.</p>
+            </div>
+            <div class="col-md-6 text-center text-md-end">
+                <a href="#" class="text-white-50 text-decoration-none small me-3 hover-link">Privacy Policy</a>
+                <a href="#" class="text-white-50 text-decoration-none small me-3 hover-link">Terms of Service</a>
+                <a href="#" class="text-white-50 text-decoration-none small hover-link">Cookie Policy</a>
+            </div>
+        </div>
+    </div>
+</footer>
+
+<!-- Additional Dark Mode Styles -->
+<style>
+    /* Dark Mode Specific Variables */
+    .dark-mode {
+        --contact-gradient-start: #1a1a2e;
+        --contact-gradient-end: #16213e;
+        --card-dark-bg: rgba(30, 35, 48, 0.95);
+        --input-dark-bg: #252a3a;
+        --text-dark-primary: #e0e0e0;
+        --text-dark-secondary: #aaa;
+        --border-dark: rgba(255,255,255,0.05);
+        --icon-dark-color: #4ecdc4;
+    }
+    
+    /* Background Elements Opacity in Dark Mode */
+    .dark-mode .opacity-10 {
+        opacity: 0.05 !important;
+    }
+    
+    /* Card Styles in Dark Mode */
+    .dark-mode .modern-card {
+        background: var(--card-dark-bg) !important;
+        border: 1px solid var(--border-dark);
+    }
+    
+    /* Form Elements */
+    .dark-mode .dark-mode-input {
+        background: var(--input-dark-bg) !important;
+        color: var(--text-dark-primary) !important;
+        border: 1px solid var(--border-dark) !important;
+    }
+    
+    .dark-mode .dark-mode-input:focus {
+        background: #2a3042 !important;
+        border-color: var(--bs-info) !important;
+        box-shadow: 0 0 0 0.25rem rgba(0, 180, 216, 0.25);
+    }
+    
+    .dark-mode .dark-mode-label {
+        color: var(--text-dark-secondary) !important;
+    }
+    
+    .dark-mode .dark-mode-label i {
+        color: var(--icon-dark-color) !important;
+    }
+    
+    .dark-mode .dark-mode-icon {
+        color: var(--icon-dark-color) !important;
+    }
+    
+    /* Info Cards */
+    .dark-mode .info-card {
+        background: var(--input-dark-bg) !important;
+        border: 1px solid var(--border-dark) !important;
+    }
+    
+    .dark-mode .dark-mode-card-title {
+        color: #80c4ff !important;
+    }
+    
+    .dark-mode .dark-mode-card-text {
+        color: var(--text-dark-secondary) !important;
+    }
+    
+    /* Newsletter Card */
+    .dark-mode .newsletter-card {
+        background: linear-gradient(135deg, #1a2a3a, #0f1a2f) !important;
+        border: 1px solid var(--border-dark);
+    }
+    
+    .dark-mode .dark-mode-text-light {
+        color: rgba(255,255,255,0.6) !important;
+    }
+    
+    .dark-mode .subscribe-btn {
+        background: #0088a3 !important;
+        border-color: #0088a3 !important;
+    }
+    
+    .dark-mode .subscribe-btn:hover {
+        background: #0099b0 !important;
+    }
+    
+    .dark-mode .footer-subscribe-btn {
+        background: #0088a3 !important;
+        border-color: #0088a3 !important;
+    }
+    
+    .dark-mode .footer-subscribe-btn:hover {
+        background: #0099b0 !important;
+    }
+    
+    .dark-mode .dark-mode-footer-input {
+        background: rgba(0,0,0,0.3) !important;
+        color: #fff !important;
+        border-color: var(--border-dark) !important;
+    }
+    
+    /* Badge */
+    .dark-mode .dark-mode-badge {
+        background: rgba(0, 180, 216, 0.2) !important;
+        color: #4ecdc4 !important;
+    }
+    
+    /* Heading */
+    .dark-mode .dark-mode-heading {
+        color: #80c4ff !important;
+    }
+    
+    /* Text */
+    .dark-mode .dark-mode-text {
+        color: var(--text-dark-secondary) !important;
+    }
+    
+    /* Icon Box in Dark Mode */
+    .dark-mode .icon-box.bg-info.bg-opacity-10 {
+        background: rgba(0, 180, 216, 0.15) !important;
+    }
+    
+    .dark-mode .icon-box.bg-info.bg-opacity-10 i {
+        color: var(--icon-dark-color) !important;
+    }
+    
+    /* Floating Animation - works in both modes */
+    .floating-icon {
+        animation: float 3s ease-in-out infinite;
+    }
+    
+    @keyframes float {
+        0% { transform: translateY(0px); }
+        50% { transform: translateY(-5px); }
+        100% { transform: translateY(0px); }
+    }
+    
+    /* Social Icons Hover */
+    .social-link {
+        transition: all 0.3s ease;
+    }
+    
+    .social-link:hover .social-icon {
+        background: var(--bs-info) !important;
+        transform: translateY(-3px);
+        box-shadow: 0 10px 20px rgba(0, 180, 216, 0.3);
+    }
+    
+    /* Card Hover Effects */
+    .info-card {
+        transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    
+    .info-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 20px 30px rgba(0,0,0,0.1) !important;
+    }
+    
+    .dark-mode .info-card:hover {
+        box-shadow: 0 20px 30px rgba(0,0,0,0.3) !important;
+    }
+    
+    /* Submit Button Hover */
+    .submit-btn {
+        position: relative;
+        overflow: hidden;
+        transition: all 0.3s;
+    }
+    
+    .submit-btn:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 10px 20px rgba(0, 180, 216, 0.3);
+    }
+    
+    .submit-btn:active {
+        transform: translateY(0);
+    }
+    
+    /* Hover Overlay Effect */
+    .hover-overlay {
+        transition: opacity 0.3s ease;
+    }
+    
+    .submit-btn:hover .hover-overlay {
+        opacity: 0.2;
+    }
+    
+    /* Responsive Adjustments */
+    @media (max-width: 768px) {
+        .display-5 {
+            font-size: 2rem;
+        }
+        
+        .card-body {
+            padding: 1.5rem !important;
+        }
+        
+        .icon-box {
+            width: 45px !important;
+            height: 45px !important;
+        }
+        
+        .icon-box i {
+            font-size: 1.2rem !important;
+        }
+    }
+    
+    /* Filter Blur Utility */
+    .filter-blur-5 {
+        filter: blur(50px);
+    }
+    
+    /* Opacity Utilities */
+    .bg-opacity-20 {
+        --bs-bg-opacity: 0.2;
+    }
+    
+    .bg-opacity-10 {
+        --bs-bg-opacity: 0.1;
+    }
+</style>
+    <!-- ========================================== -->
+    <!-- HIDDEN COMPONENTS (Offcanvas, Modal, Toast) -->
+    <!-- ========================================== -->
+
+    <!-- 7. OFFCANVAS Panel -->
+    <div class="offcanvas offcanvas-end" tabindex="-1" id="historyOffcanvas">
+        <div class="offcanvas-header border-bottom border-secondary">
+            <h5 class="offcanvas-title fw-bold text-primary">Our History</h5>
+            <button type="button" class="btn-close shadow-none" data-bs-dismiss="offcanvas"></button>
+        </div>
+        <div class="offcanvas-body">
+            <img src="images/7.png" alt="History" class="img-fluid rounded mb-4 shadow-sm">
+            <h6 class="fw-bold text-secondary">Established 2015</h6>
+            <p>We started in a small setup with just two laptops and a shared dream. Today, we are a leading agency building digital platforms for clients globally, incorporating cutting edge technologies and flawless UI/UX standards.</p>
+            <button class="btn btn-outline-info w-100 mt-3 fw-bold" data-bs-dismiss="offcanvas">Close Panel</button>
+        </div>
+    </div>
+
+    <!-- 6. MODAL for Image Preview (FIXED CLOSE BUTTON) -->
+    <div class="modal fade" id="imageModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered modal-xl">
+            <div class="modal-content bg-transparent border-0">
+                <div class="modal-header border-0 pb-0 justify-content-end w-100 px-0">
+                    <button type="button" class="btn-close btn-close-white shadow-none" data-bs-dismiss="modal" style="background-color: rgba(0,0,0,0.6); padding: 12px; border-radius: 50%; z-index: 1060;"></button>
+                </div>
+                <div class="modal-body text-center position-relative pt-2">
+                    <img src="" id="modalImage" class="img-fluid rounded shadow-lg" alt="Preview" style="max-height: 80vh;">
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 11. TOAST Container -->
+    <div class="toast-container position-fixed bottom-0 end-0 p-3" style="z-index: 1050;">
+        <div id="newsletterToast" class="toast align-items-center text-white bg-success border-0 shadow-lg" role="alert" aria-live="assertive" aria-atomic="true">
+            <div class="d-flex">
+                <div class="toast-body fw-bold">
+                    <i class="fas fa-check-circle me-2"></i> Successfully subscribed to newsletter!
+                </div>
+                <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast"></button>
+            </div>
+        </div>
+    </div>
+
+    <!-- BACK TO TOP BUTTON -->
+    <button id="backToTopBtn" class="btn btn-info rounded-circle shadow-lg text-white" aria-label="Back to Top">
+        <i class="fas fa-arrow-up"></i>
+    </button>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    
+    <script>
+        // ==========================================
+        // COMPREHENSIVE BOOTSTRAP PLUGINS FUNCTIONS
+        // ==========================================
+
+        // --- GLOBAL MODAL FUNCTION for Gallery ---
+        function openModal(imgSrc) {
+            const modalImage = document.getElementById('modalImage');
+            if (modalImage) {
+                modalImage.src = imgSrc;
+                const imageModal = new bootstrap.Modal(document.getElementById('imageModal'));
+                imageModal.show();
+                console.log('🖼️ Gallery Modal: Opening image');
+            }
+        }
+
+        // --- 1. PRE-LOADER PLUGIN ---
+        const PreloaderPlugin = {
+            init: function() {
+                console.log('✅ Preloader Plugin: Initialized');
+                const preloader = document.getElementById('preloader');
+                
+                setTimeout(() => {
+                    preloader.style.opacity = '0';
+                    document.body.classList.add('loaded');
+                    
+                    setTimeout(() => { 
+                        preloader.style.visibility = 'hidden'; 
+                        preloader.style.display = 'none'; 
+                        AOS.init({ once: true, offset: 20, duration: 800 });
+                    }, 800);
+                }, 1500);
+            },
+            demo: function() {
+                Swal.fire({
+                    title: 'Preloader Demo',
+                    text: 'The preloader would appear again on page refresh!',
+                    icon: 'info',
+                    confirmButtonColor: '#00b4d8'
+                });
+            }
+        };
+
+        // --- 2. ALERT PLUGIN ---
+        const AlertPlugin = {
+            init: function() {
+                console.log('✅ Alert Plugin: Initialized');
+            },
+            demo: function() {
+                const alertHTML = `
+                    <div class="alert alert-info alert-dismissible fade show shadow-sm border-0 border-start border-info border-5 position-fixed top-50 start-50 translate-middle" style="z-index: 9999; min-width: 300px;" role="alert">
+                        <i class="fas fa-bell me-2"></i>
+                        <strong>Alert Demo:</strong> This is a custom alert message!
+                        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                    </div>
+                `;
+                document.body.insertAdjacentHTML('beforeend', alertHTML);
+                setTimeout(() => {
+                    const alert = document.querySelector('.alert:last-child');
+                    if (alert) {
+                        const bsAlert = new bootstrap.Alert(alert);
+                        setTimeout(() => bsAlert.close(), 3000);
+                    }
+                }, 100);
+            }
+        };
+
+        // --- 3. BUTTON PLUGIN ---
+        const ButtonPlugin = {
+            init: function() {
+                console.log('✅ Button Plugin: Initialized');
+            },
+            demo: function() {
+                const btn = document.createElement('button');
+                btn.className = 'btn btn-info position-fixed top-50 start-50 translate-middle';
+                btn.style.zIndex = '9999';
+                btn.innerHTML = '<span class="spinner-border spinner-border-sm me-2"></span>Loading...';
+                btn.disabled = true;
+                document.body.appendChild(btn);
+                
+                setTimeout(() => {
+                    btn.remove();
+                    Swal.fire({
+                        title: 'Button Demo',
+                        text: 'Button loading state demonstrated!',
+                        icon: 'success',
+                        timer: 1500,
+                        showConfirmButton: false
+                    });
+                }, 2000);
+            }
+        };
+
+        // --- 4. CAROUSEL PLUGIN ---
+        const CarouselPlugin = {
+            carouselInstance: null,
+            init: function() {
+                console.log('✅ Carousel Plugin: Initialized');
+                const carouselElement = document.querySelector('#home');
+                if (carouselElement) {
+                    this.carouselInstance = new bootstrap.Carousel(carouselElement, {
+                        interval: 4000,
+                        wrap: true
+                    });
+                }
+            },
+            demo: function() {
+                if (this.carouselInstance) {
+                    this.carouselInstance.next();
+                    Swal.fire({
+                        title: 'Carousel Demo',
+                        text: 'Carousel moved to next slide!',
+                        icon: 'success',
+                        timer: 1500,
+                        showConfirmButton: false
+                    });
+                }
+            }
+        };
+
+        // --- 5. COLLAPSE PLUGIN ---
+        const CollapsePlugin = {
+            init: function() {
+                console.log('✅ Collapse Plugin: Initialized');
+            },
+            demo: function() {
+                const collapseDemo = document.getElementById('collapseOne');
+                if (collapseDemo) {
+                    bootstrap.Collapse.getOrCreateInstance(collapseDemo).toggle();
+                    Swal.fire({
+                        title: 'Collapse Demo',
+                        text: 'About section mission statement toggled!',
+                        icon: 'success',
+                        timer: 1500,
+                        showConfirmButton: false
+                    });
+                }
+            }
+        };
+
+        // --- 6. DROPDOWN PLUGIN ---
+        const DropdownPlugin = {
+            init: function() {
+                console.log('✅ Dropdown Plugin: Initialized');
+            },
+            demo: function() {
+                const dropdownToggle = document.querySelector('#servicesDropdown');
+                if (dropdownToggle) {
+                    bootstrap.Dropdown.getOrCreateInstance(dropdownToggle).show();
+                    setTimeout(() => {
+                        bootstrap.Dropdown.getOrCreateInstance(dropdownToggle).hide();
+                    }, 2000);
+                    Swal.fire({
+                        title: 'Dropdown Demo',
+                        text: 'Services dropdown opened!',
+                        icon: 'success',
+                        timer: 1500,
+                        showConfirmButton: false
+                    });
+                }
+            }
+        };
+
+        // --- 7. MODAL PLUGIN ---
+        const ModalPlugin = {
+            currentModal: null,
+            init: function() {
+                console.log('✅ Modal Plugin: Initialized');
+                const modalElement = document.getElementById('imageModal');
+                if (modalElement) {
+                    this.currentModal = new bootstrap.Modal(modalElement);
+                }
+            },
+            demo: function() {
+                Swal.fire({
+                    title: 'Modal Demo',
+                    text: 'Opening a demo modal...',
+                    icon: 'info',
+                    timer: 1500,
+                    showConfirmButton: false
+                }).then(() => {
+                    const modalHTML = `
+                        <div class="modal fade" id="demoModal" tabindex="-1">
+                            <div class="modal-dialog">
+                                <div class="modal-content">
+                                    <div class="modal-header">
+                                        <h5 class="modal-title">Demo Modal</h5>
+                                        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                                    </div>
+                                    <div class="modal-body">
+                                        <p>This is a demo modal from the Modal plugin!</p>
+                                        <img src="images/1.jpg" class="img-fluid rounded">
+                                    </div>
+                                    <div class="modal-footer">
+                                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    `;
+                    document.body.insertAdjacentHTML('beforeend', modalHTML);
+                    const modal = new bootstrap.Modal(document.getElementById('demoModal'));
+                    modal.show();
+                    
+                    document.getElementById('demoModal').addEventListener('hidden.bs.modal', function() {
+                        this.remove();
+                    });
+                });
+            }
+        };
+
+        // --- 8. OFFCANVAS PLUGIN ---
+        const OffcanvasPlugin = {
+            offcanvasInstance: null,
+            init: function() {
+                console.log('✅ Offcanvas Plugin: Initialized');
+                const offcanvasElement = document.getElementById('historyOffcanvas');
+                if (offcanvasElement) {
+                    this.offcanvasInstance = new bootstrap.Offcanvas(offcanvasElement);
+                }
+            },
+            demo: function() {
+                if (this.offcanvasInstance) {
+                    this.offcanvasInstance.show();
+                    Swal.fire({
+                        title: 'Offcanvas Demo',
+                        text: 'History panel opened!',
+                        icon: 'success',
+                        timer: 1500,
+                        showConfirmButton: false
+                    });
+                }
+            }
+        };
+
+        // --- 9. POPOVER PLUGIN ---
+        const PopoverPlugin = {
+            init: function() {
+                console.log('✅ Popover Plugin: Initialized');
+                const popoverTriggerList = document.querySelectorAll('[data-bs-toggle="popover"]');
+                [...popoverTriggerList].map(el => new bootstrap.Popover(el));
+            },
+            demo: function() {
+                const tempBtn = document.createElement('button');
+                tempBtn.className = 'btn btn-info position-fixed top-50 start-50 translate-middle';
+                tempBtn.setAttribute('data-bs-toggle', 'popover');
+                tempBtn.setAttribute('data-bs-trigger', 'focus');
+                tempBtn.setAttribute('data-bs-content', 'This is a demo popover!');
+                tempBtn.setAttribute('title', 'Popover Demo');
+                tempBtn.textContent = 'Click me for popover';
+                document.body.appendChild(tempBtn);
+                
+                const popover = new bootstrap.Popover(tempBtn);
+                popover.show();
+                
+                setTimeout(() => {
+                    popover.dispose();
+                    tempBtn.remove();
+                }, 3000);
+            }
+        };
+
+        // --- 10. SCROLLSPY PLUGIN ---
+        const ScrollspyPlugin = {
+            init: function() {
+                console.log('✅ Scrollspy Plugin: Initialized');
+                new bootstrap.ScrollSpy(document.body, {
+                    target: '#mainNav',
+                    offset: 100
+                });
+            },
+            demo: function() {
+                window.scrollTo({
+                    top: document.querySelector('#about').offsetTop - 80,
+                    behavior: 'smooth'
+                });
+                Swal.fire({
+                    title: 'Scrollspy Demo',
+                    text: 'Scrolled to About section - check navigation!',
+                    icon: 'success',
+                    timer: 2000,
+                    showConfirmButton: false
+                });
+            }
+        };
+
+        // --- 11. TAB PLUGIN ---
+        const TabPlugin = {
+            init: function() {
+                console.log('✅ Tab Plugin: Initialized');
+            },
+            demo: function() {
+                const natureTab = document.querySelector('[data-bs-target="#nature"]');
+                if (natureTab) {
+                    bootstrap.Tab.getOrCreateInstance(natureTab).show();
+                    Swal.fire({
+                        title: 'Tab Demo',
+                        text: 'Switched to Nature tab!',
+                        icon: 'success',
+                        timer: 1500,
+                        showConfirmButton: false
+                    });
+                    setTimeout(() => {
+                        bootstrap.Tab.getOrCreateInstance(document.querySelector('[data-bs-target="#all"]')).show();
+                    }, 2000);
+                }
+            }
+        };
+
+        // --- 12. TOAST PLUGIN ---
+        const ToastPlugin = {
+            init: function() {
+                console.log('✅ Toast Plugin: Initialized');
+                const newsletterBtn = document.getElementById('newsletterBtn');
+                if (newsletterBtn) {
+                    newsletterBtn.addEventListener('click', () => {
+                        const toast = new bootstrap.Toast(document.getElementById('newsletterToast'));
+                        toast.show();
+                        document.getElementById('newsletterEmail').value = '';
+                    });
+                }
+            },
+            demo: function() {
+                const toastHTML = `
+                    <div class="toast align-items-center text-white bg-info border-0 show position-fixed top-50 start-50 translate-middle" style="z-index: 9999;" role="alert">
+                        <div class="d-flex">
+                            <div class="toast-body fw-bold">
+                                <i class="fas fa-bell me-2"></i> This is a demo toast!
+                            </div>
+                            <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast"></button>
+                        </div>
+                    </div>
+                `;
+                document.querySelector('.toast-container').insertAdjacentHTML('beforeend', toastHTML);
+                const toast = new bootstrap.Toast(document.querySelector('.toast:last-child'));
+                toast.show();
+                setTimeout(() => {
+                    document.querySelector('.toast:last-child').remove();
+                }, 3000);
+            }
+        };
+
+        // --- 13. TOOLTIP PLUGIN ---
+        const TooltipPlugin = {
+            init: function() {
+                console.log('✅ Tooltip Plugin: Initialized');
+                const tooltipTriggerList = document.querySelectorAll('[data-bs-toggle="tooltip"]');
+                [...tooltipTriggerList].map(el => new bootstrap.Tooltip(el));
+            },
+            demo: function() {
+                const demoBtn = document.createElement('button');
+                demoBtn.className = 'btn btn-info position-fixed top-50 start-50 translate-middle';
+                demoBtn.setAttribute('data-bs-toggle', 'tooltip');
+                demoBtn.setAttribute('data-bs-placement', 'top');
+                demoBtn.setAttribute('title', 'This is a demo tooltip!');
+                demoBtn.textContent = 'Hover over me';
+                document.body.appendChild(demoBtn);
+                
+                const tooltip = new bootstrap.Tooltip(demoBtn);
+                tooltip.show();
+                
+                setTimeout(() => {
+                    tooltip.dispose();
+                    demoBtn.remove();
+                }, 3000);
+            }
+        };
+
+        // --- NAVBAR SMART SCROLL ---
+        const NavbarPlugin = {
+            lastScrollTop: 0,
+            navbar: document.getElementById('mainNav'),
+            init: function() {
+                console.log('✅ Navbar Plugin: Initialized');
+                window.addEventListener('scroll', () => this.handleScroll());
+            },
+            handleScroll: function() {
+                let scrollTop = window.pageYOffset || document.documentElement.scrollTop;
+                if (scrollTop > this.lastScrollTop && scrollTop > 100) {
+                    this.navbar.classList.add('navbar-hidden');
+                } else {
+                    this.navbar.classList.remove('navbar-hidden');
+                }
+                this.lastScrollTop = scrollTop;
+            }
+        };
+
+        // --- BACK TO TOP PLUGIN ---
+        const BackToTopPlugin = {
+            button: document.getElementById('backToTopBtn'),
+            init: function() {
+                console.log('✅ Back to Top Plugin: Initialized');
+                if (!this.button) return;
+                
+                window.addEventListener('scroll', () => {
+                    if (window.scrollY > 400) {
+                        this.button.classList.add('show');
+                    } else {
+                        this.button.classList.remove('show');
+                    }
+                });
+                
+                this.button.addEventListener('click', () => {
+                    window.scrollTo({ top: 0, behavior: 'smooth' });
+                });
+            }
+        };
+
+        // --- DARK MODE PLUGIN ---
+        const DarkModePlugin = {
+            darkModeBtn: document.getElementById('darkModeToggle'),
+            init: function() {
+                console.log('✅ Dark Mode Plugin: Initialized');
+                if (!this.darkModeBtn) return;
+                
+                this.darkModeBtn.addEventListener('click', () => this.toggle());
+                
+                const savedMode = localStorage.getItem('darkMode');
+                if (savedMode === 'enabled') {
+                    this.enable();
+                }
+            },
+            toggle: function() {
+                document.body.classList.contains('dark-mode') ? this.disable() : this.enable();
+            },
+            enable: function() {
+                document.body.classList.add('dark-mode');
+                this.darkModeBtn.innerHTML = '<i class="fas fa-sun text-warning fs-5"></i>';
+                this.darkModeBtn.classList.replace('btn-outline-info', 'btn-outline-light');
+                this.darkModeBtn.setAttribute('data-bs-original-title', 'Enable Light Mode');
+                localStorage.setItem('darkMode', 'enabled');
+            },
+            disable: function() {
+                document.body.classList.remove('dark-mode');
+                this.darkModeBtn.innerHTML = '<i class="fas fa-moon fs-5"></i>';
+                this.darkModeBtn.classList.replace('btn-outline-light', 'btn-outline-info');
+                this.darkModeBtn.setAttribute('data-bs-original-title', 'Enable Dark Mode');
+                localStorage.setItem('darkMode', 'disabled');
+            }
+        };
+
+        // --- SWEET ALERT PLUGIN ---
+        const SweetAlertPlugin = {
+            init: function() {
+                console.log('✅ SweetAlert Plugin: Initialized');
+                const contactForm = document.getElementById('contactForm');
+                if (contactForm) {
+                    contactForm.addEventListener('submit', (e) => {
+                        e.preventDefault();
+                        const isDark = document.body.classList.contains('dark-mode');
+                        Swal.fire({
+                            title: 'Message Sent!',
+                            text: 'Thank you for reaching out. We will get back to you soon.',
+                            icon: 'success',
+                            confirmButtonColor: '#00b4d8',
+                            background: isDark ? '#1e1e1e' : '#ffffff',
+                            color: isDark ? '#ffffff' : '#212529'
+                        });
+                        e.target.reset();
+                    });
+                }
+            }
+        };
+
+        // --- MASTER PLUGINS OBJECT ---
+        window.Plugins = {
+            Preloader: PreloaderPlugin,
+            Alert: AlertPlugin,
+            Button: ButtonPlugin,
+            Carousel: CarouselPlugin,
+            Collapse: CollapsePlugin,
+            Dropdown: DropdownPlugin,
+            Modal: ModalPlugin,
+            Offcanvas: OffcanvasPlugin,
+            Popover: PopoverPlugin,
+            Scrollspy: ScrollspyPlugin,
+            Tab: TabPlugin,
+            Toast: ToastPlugin,
+            Tooltip: TooltipPlugin,
+            Navbar: NavbarPlugin,
+            BackToTop: BackToTopPlugin,
+            DarkMode: DarkModePlugin,
+            SweetAlert: SweetAlertPlugin
+        };
+
+        // --- INITIALIZE ALL PLUGINS ---
+        document.addEventListener('DOMContentLoaded', () => {
+            console.log('🚀 Initializing all plugins...');
+            
+            // Initialize all plugins
+            PreloaderPlugin.init();
+            NavbarPlugin.init();
+            BackToTopPlugin.init();
+            DarkModePlugin.init();
+            SweetAlertPlugin.init();
+            
+            // Initialize Bootstrap-dependent plugins after window load
+            window.addEventListener('load', () => {
+                AlertPlugin.init();
+                ButtonPlugin.init();
+                CarouselPlugin.init();
+                CollapsePlugin.init();
+                DropdownPlugin.init();
+                ModalPlugin.init();
+                OffcanvasPlugin.init();
+                PopoverPlugin.init();
+                ScrollspyPlugin.init();
+                TabPlugin.init();
+                ToastPlugin.init();
+                TooltipPlugin.init();
+                
+                console.log('✨ All plugins initialized successfully!');
+                console.log('📊 Click any plugin card to see it in action!');
+            });
+        });
+    </script>
+</body>
+</html>

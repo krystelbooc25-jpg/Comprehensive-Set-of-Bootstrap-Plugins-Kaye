@@ -1,0 +1,788 @@
+        /* --- CORE COLOR PALETTE (Light Mode) --- */
+        :root {
+            --bs-primary: #0d1b2a;       /* Navy Blue */
+            --bs-secondary: #800000;     /* Maroon */
+            --bs-info: #00b4d8;          /* Teal (Accent) */
+            --bs-light: #f8f9fa;         /* Light Gray (Background) */
+            --bs-dark: #212529;          /* Charcoal (Text Dark) */
+            --bs-white: #ffffff;         /* White */
+            
+            --bs-body-font-family: 'Poppins', sans-serif;
+            --bs-body-bg: var(--bs-light);
+            --bs-body-color: var(--bs-dark);
+            
+            --card-bg: var(--bs-white);
+            --nav-bg: #0d1b2a;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            scroll-padding-top: 76px; 
+        }
+        
+        body {
+            transition: background-color 0.4s ease, color 0.4s ease;
+            overflow-x: hidden;
+        }
+
+        html, body {
+            overflow-x: hidden !important;
+            max-width: 100%;
+            width: 100%;
+            position: relative;
+        }
+
+        /* --- NAVBAR SMART SCROLL (Hide on scroll down) --- */
+        .navbar { 
+            background-color: var(--nav-bg); 
+            transition: transform 0.3s ease-in-out, background-color 0.4s; 
+        }
+        .navbar-hidden {
+            transform: translateY(-100%);
+        }
+        .navbar-brand { font-weight: 700; color: #fff !important; }
+        .nav-link { color: rgba(255,255,255,0.7) !important; font-weight: 500; transition: 0.3s; }
+        .nav-link:hover, .nav-link.active { color: var(--bs-info) !important; }
+
+        /* =========================================
+           FANTASTIC UNIQUE SPLASH SCREEN
+           ========================================= */
+        #preloader {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100vh;
+            background-color: var(--bs-primary); /* Deep Navy Blue */
+            display: flex; justify-content: center; align-items: center;
+            z-index: 9999; transition: opacity 0.8s ease, visibility 0.8s ease;
+        }
+
+        .loader-wrapper {
+            display: flex; flex-direction: column; align-items: center;
+        }
+
+        /* The Multi-Layered Orbits */
+        .loader-core {
+            position: relative; width: 100px; height: 100px; margin-bottom: 25px;
+        }
+        .orbit {
+            position: absolute; border-radius: 50%;
+            top: 50%; left: 50%; transform: translate(-50%, -50%);
+        }
+        
+        /* Outer Teal Ring */
+        .orbit-1 {
+            width: 100px; height: 100px;
+            border: 2px solid rgba(0, 180, 216, 0.1);
+            border-top: 2px solid var(--bs-info);
+            border-bottom: 2px solid var(--bs-info);
+            animation: spin 2s linear infinite;
+        }
+        
+        /* Middle Maroon Dashed Ring */
+        .orbit-2 {
+            width: 75px; height: 75px;
+            border: 2px dashed var(--bs-secondary);
+            animation: spin-reverse 4s linear infinite;
+        }
+        
+        /* Inner White Ring */
+        .orbit-3 {
+            width: 50px; height: 50px;
+            border: 2px solid rgba(255, 255, 255, 0.1);
+            border-left: 2px solid #ffffff;
+            animation: spin 1.5s cubic-bezier(0.68, -0.55, 0.265, 1.55) infinite;
+        }
+
+        /* Center Glowing Camera Icon */
+        .center-icon {
+            position: absolute; top: 50%; left: 50%;
+            transform: translate(-50%, -50%);
+            font-size: 22px; color: var(--bs-info);
+            animation: pulse-glow 2s ease-in-out infinite;
+        }
+
+        /* Cinematic Text Reveal */
+        .loader-text {
+            color: #ffffff; font-family: 'Poppins', sans-serif;
+            font-size: 1.2rem; font-weight: 600; letter-spacing: 8px;
+            text-transform: uppercase; margin-left: 8px; /* Offset for letter-spacing */
+            animation: text-glow 2s ease-in-out infinite;
+        }
+
+        /* Sleek Scanning Loading Line */
+        .loader-bar {
+            width: 140px; height: 2px;
+            background: rgba(255, 255, 255, 0.1);
+            margin-top: 15px; position: relative; overflow: hidden;
+            border-radius: 2px;
+        }
+        .loader-bar::after {
+            content: ''; position: absolute; left: -50%; top: 0;
+            height: 100%; width: 50%;
+            background: var(--bs-info);
+            box-shadow: 0 0 10px var(--bs-info);
+            animation: slide-bar 1.5s ease-in-out infinite;
+        }
+
+        /* Keyframes */
+        @keyframes spin { 100% { transform: translate(-50%, -50%) rotate(360deg); } }
+        @keyframes spin-reverse { 100% { transform: translate(-50%, -50%) rotate(-360deg); } }
+        @keyframes pulse-glow { 
+            0%, 100% { text-shadow: 0 0 5px rgba(0,180,216,0.5); transform: translate(-50%, -50%) scale(1); } 
+            50% { text-shadow: 0 0 20px rgba(0,180,216,1); transform: translate(-50%, -50%) scale(1.1); } 
+        }
+        @keyframes text-glow { 0%, 100% { opacity: 0.7; } 50% { opacity: 1; text-shadow: 0 0 10px rgba(0,180,216,0.8); } }
+        @keyframes slide-bar { 0% { left: -50%; } 100% { left: 100%; } }
+
+        .navbar.fixed-top { 
+            background-color: var(--nav-bg); 
+        }
+
+        /* 1. Hide the Navbar completely while Preloader is playing */
+        body:not(.loaded) .navbar.fixed-top {
+            transform: translateY(-100%);
+            opacity: 0;
+            transition: none !important; /* Forces it to stay hidden without glitching */
+        }
+
+        /* 2. The Fantastic Entrance Animation (Slow, luxurious drop) */
+        body.loaded .navbar.fixed-top {
+            transform: translateY(0);
+            opacity: 1;
+            transition: transform 1.2s cubic-bezier(0.16, 1, 0.3, 1), opacity 1.2s ease, background-color 0.4s;
+        }
+
+        /* 3. The Smart Scroll Hide (Faster slide up when scrolling down) */
+        body.loaded .navbar.fixed-top.navbar-hidden {
+            transform: translateY(-100%);
+            /* Switches to a faster animation when you are scrolling */
+            transition: transform 0.4s ease-in-out, background-color 0.4s; 
+        }
+
+        /* 1. Navbar Smooth Drop */
+        body:not(.loaded) #mainNav {
+            transform: translateY(-120%);
+            opacity: 0;
+        }
+        body.loaded #mainNav {
+            /* Drops down with a beautiful sleek deceleration */
+            transition: transform 1.2s cubic-bezier(0.16, 1, 0.3, 1), opacity 1.2s ease, background-color 0.4s;
+        }
+
+        /* 2. Initial Hidden States for Header */
+        body:not(.loaded) .hero-title-anim { opacity: 0; transform: scale(1.1); filter: blur(15px); letter-spacing: 25px; }
+        body:not(.loaded) .hero-sub-anim { opacity: 0; transform: translateY(40px); }
+        body:not(.loaded) .hero-btn-anim { opacity: 0; transform: scale(0.5); }
+
+        /* 3. The Sequential Triggers */
+        body.loaded .hero-title-anim {
+            animation: cinematicTitle 1.5s cubic-bezier(0.2, 0.8, 0.2, 1) 0.3s forwards;
+        }
+        body.loaded .hero-sub-anim {
+            animation: fadeUpSub 1s cubic-bezier(0.2, 0.8, 0.2, 1) 0.9s forwards;
+        }
+        body.loaded .hero-btn-anim {
+            /* Spring physics pop-in */
+            animation: popInBtn 1s cubic-bezier(0.34, 1.56, 0.64, 1) 1.3s forwards; 
+        }
+
+        /* 4. The Keyframes */
+        @keyframes cinematicTitle {
+            0% { opacity: 0; transform: scale(1.1); filter: blur(15px); letter-spacing: 25px; }
+            100% { opacity: 1; transform: scale(1); filter: blur(0); letter-spacing: normal; }
+        }
+        @keyframes fadeUpSub {
+            0% { opacity: 0; transform: translateY(40px); }
+            100% { opacity: 1; transform: translateY(0); }
+        }
+        @keyframes popInBtn {
+            0% { opacity: 0; transform: scale(0.5); }
+            100% { opacity: 1; transform: scale(1); }
+        }
+
+        /* --- HEADER CAROUSEL --- */
+        .carousel-header { height: 100vh; }
+        .carousel-item img {
+            height: 100vh; object-fit: cover; filter: brightness(0.4); 
+        }
+        .carousel-caption { bottom: 30%; text-align: center; }
+
+        /* --- CARDS & TYPOGRAPHY --- */
+        .card { 
+            background-color: var(--card-bg); border: none; border-radius: 12px; 
+            box-shadow: 0 5px 20px rgba(0,0,0,0.08); transition: transform 0.3s ease, background-color 0.4s; 
+        }
+        .card:hover { transform: translateY(-5px); }
+        .section-title { color: var(--bs-secondary); font-weight: 700; margin-bottom: 1rem; transition: color 0.4s; }
+
+        /* Plugin Cards - Make them clickable */
+        .plugin-card {
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        .plugin-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0,180,216,0.2);
+        }
+        .plugin-card:active {
+            transform: translateY(-5px);
+        }
+
+        /* --- GALLERY --- */
+        .gallery-item {
+            position: relative; overflow: hidden; border-radius: 10px;
+            cursor: pointer; box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+        .gallery-item img {
+            width: 100%; height: 250px; object-fit: cover; transition: transform 0.4s ease;
+        }
+        .gallery-item:hover img { transform: scale(1.1); }
+        
+        /* --- TABS (Fixed Visibility & Border) --- */
+        .nav-tabs .nav-link { 
+            color: var(--bs-secondary) !important; /* Forces Maroon color */
+            font-weight: 600; 
+            border: none !important;
+            margin: 0 5px;
+        }
+        
+        .nav-tabs .nav-link.active { 
+            background-color: var(--bs-info) !important; 
+            color: #ffffff !important; 
+            border-radius: 5px; 
+            border-color: var(--bs-info) !important;
+        }
+
+        /* --- TABS DARK MODE FIX (So text doesn't disappear) --- */
+        .dark-mode .nav-tabs .nav-link {
+            color: #e0e0e0 !important;
+            border-color: #555 !important;
+        }
+        .dark-mode .nav-tabs .nav-link.active {
+            color: #ffffff !important;
+            background-color: var(--bs-info) !important;
+            border-color: var(--bs-info) !important;
+        }
+
+        /* --- FOOTER --- */
+        footer { background-color: var(--bs-primary); color: rgba(255,255,255,0.7); }
+        footer a { color: var(--bs-info); transition: 0.3s; }
+        footer a:hover { color: #fff; }
+
+        /* =========================================
+           DARK MODE STYLES (Comprehensive Fix)
+           ========================================= */
+        .dark-mode {
+            --bs-body-bg: #121212;
+            --bs-body-color: #e0e0e0;
+            --card-bg: #1e1e1e;
+        }
+        
+        .dark-mode body {
+            background-color: var(--bs-body-bg);
+            color: var(--bs-body-color);
+        }
+
+        /* Background & Text Overrides */
+        .dark-mode .bg-light { background-color: #1a1a1a !important; }
+        .dark-mode .text-muted { color: #aaaaaa !important; }
+        .dark-mode .section-title { color: #ff6666 !important; }
+        .dark-mode .text-primary { color: #66b2ff !important; }
+        .dark-mode .text-dark { color: #e0e0e0 !important; }
+
+        .tooltip-inner {
+            background-color: var(--bs-info) !important;
+            color: #ffffff !important;
+            font-weight: 600 !important;
+            padding: 8px 12px !important;
+            box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.3);
+        }
+
+        /* Fix the little pointing arrow to match the Teal background */
+        .bs-tooltip-top .tooltip-arrow::before, 
+        .bs-tooltip-auto[data-popper-placement^=top] .tooltip-arrow::before {
+            border-top-color: var(--bs-info) !important;
+        }
+        .bs-tooltip-bottom .tooltip-arrow::before, 
+        .bs-tooltip-auto[data-popper-placement^=bottom] .tooltip-arrow::before {
+            border-bottom-color: var(--bs-info) !important;
+        }
+
+        /* Card Overrides */
+        .dark-mode .card { background-color: var(--card-bg) !important; border: 1px solid #333; }
+        .dark-mode .card * { color: #e0e0e0; }
+        .dark-mode .card .text-info { color: var(--bs-info) !important; }
+        
+        /* Accordion Overrides */
+        .dark-mode .accordion-item { background-color: #1e1e1e; border: 1px solid #333; }
+        .dark-mode .accordion-button { background-color: #2a2a2a; color: #fff; }
+        .dark-mode .accordion-button:not(.collapsed) { background-color: #0d1b2a; color: #00b4d8; }
+        .dark-mode .accordion-body { color: #e0e0e0; background-color: #1e1e1e; }
+
+        /* Form Inputs Overrides */
+        .dark-mode input, .dark-mode textarea {
+            background-color: #2a2a2a !important; color: #fff !important; border: 1px solid #444 !important;
+        }
+        .dark-mode input::placeholder, .dark-mode textarea::placeholder { color: #888 !important; }
+
+        /* Offcanvas & Dropdowns */
+        .dark-mode .offcanvas { background-color: #1e1e1e; color: #e0e0e0; }
+        .dark-mode .offcanvas-header { border-bottom: 1px solid #333 !important; }
+        .dark-mode .dropdown-menu { background-color: #2a2a2a; }
+        .dark-mode .dropdown-item { color: #e0e0e0; }
+        .dark-mode .dropdown-item:hover { background-color: #3a3a3a; color: #fff; }
+
+        .dark-mode .alert-info {
+            background-color: #0c2b36 !important;
+            color: #e0e0e0 !important;
+        }
+        
+        .dark-mode .alert-info.text-dark {
+            color: #e0e0e0 !important; 
+        }
+
+        .dark-mode .alert-info strong {
+            color: var(--bs-info) !important; 
+        }
+
+        .dark-mode .alert-info .btn-close {
+            filter: invert(1) grayscale(100%) brightness(200%);
+        }
+
+        .btn-theme-toggle {
+            width: 42px;
+            height: 42px;
+            padding: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+        }
+
+        /* =========================================
+           BACK TO TOP BUTTON
+           ========================================= */
+        #backToTopBtn {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 50px;
+            height: 50px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            z-index: 1040;
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(20px) scale(0.8);
+            transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+            border: none;
+        }
+
+        #backToTopBtn.show {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0) scale(1);
+        }
+
+        #backToTopBtn:hover {
+            background-color: var(--bs-primary);
+            color: var(--bs-info) !important;
+            transform: translateY(-5px) scale(1.1);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.2) !important;
+        }
+
+        @media (max-width: 768px) {
+            .carousel-caption h1.display-3 {
+                font-size: 2.2rem !important;
+                word-wrap: break-word;
+            }
+            .carousel-caption p.lead {
+                font-size: 1rem !important;
+                padding: 0 10px;
+            }
+            .carousel-caption {
+                bottom: 15%;
+            }
+            .btn-lg {
+                padding: 10px 30px !important;
+                font-size: 1rem !important;
+            }
+        }
+
+           /* Dark Mode Contact Section */
+        .dark-mode #contact {
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%) !important;
+        }
+        
+        .dark-mode #contact .badge.bg-info {
+            background: rgba(0, 180, 216, 0.2) !important;
+            color: #4ecdc4 !important;
+        }
+        
+        .dark-mode #contact .card[style*="background: rgba(255,255,255,0.95)"] {
+            background: rgba(30, 35, 48, 0.95) !important;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255,255,255,0.05);
+        }
+        
+        .dark-mode #contact .card-header-gradient {
+            background: linear-gradient(45deg, #1e3a6b, #0d1b2a) !important;
+        }
+        
+        .dark-mode #contact .form-control.bg-light {
+            background: #252a3a !important;
+            color: #e0e0e0 !important;
+            border: 1px solid rgba(255,255,255,0.05) !important;
+        }
+        
+        .dark-mode #contact .form-control.bg-light:focus {
+            background: #2a3042 !important;
+            border-color: var(--bs-info) !important;
+            box-shadow: 0 0 0 0.25rem rgba(0, 180, 216, 0.25);
+        }
+        
+        .dark-mode #contact .form-floating label {
+            color: #aaa !important;
+        }
+        
+        .dark-mode #contact .form-floating .form-control:focus ~ label,
+        .dark-mode #contact .form-floating .form-control:not(:placeholder-shown) ~ label {
+            color: var(--bs-info) !important;
+        }
+        
+        .dark-mode #contact .card[style*="background: white"] {
+            background: #252a3a !important;
+            border: 1px solid rgba(255,255,255,0.05);
+        }
+        
+        .dark-mode #contact .card[style*="background: white"] .text-primary {
+            color: #80c4ff !important;
+        }
+        
+        .dark-mode #contact .card[style*="background: white"] .text-muted {
+            color: #aaa !important;
+        }
+        
+        .dark-mode #contact .icon-box.bg-info.bg-opacity-10 {
+            background: rgba(0, 180, 216, 0.15) !important;
+        }
+        
+        .dark-mode #contact .icon-box.bg-info.bg-opacity-10 i {
+            color: #4ecdc4 !important;
+        }
+        
+        /* Newsletter Card Dark Mode */
+        .dark-mode #contact .card[style*="background: linear-gradient(135deg, var(--bs-primary), #1e3a6b)"] {
+            background: linear-gradient(135deg, #1a2a3a, #0f1a2f) !important;
+            border: 1px solid rgba(255,255,255,0.05);
+        }
+        
+        .dark-mode #contact .text-white-50 {
+            color: rgba(255,255,255,0.6) !important;
+        }
+        
+        .dark-mode #contact .input-group .form-control {
+            background: #252a3a !important;
+            color: #e0e0e0 !important;
+            border: 1px solid rgba(255,255,255,0.05) !important;
+        }
+        
+        .dark-mode #contact .input-group .form-control::placeholder {
+            color: #888 !important;
+        }
+        
+        /* Background blur elements dark mode */
+        .dark-mode #contact .position-absolute.bg-info,
+        .dark-mode #contact .position-absolute.bg-primary {
+            opacity: 0.05 !important;
+        }
+        
+        /* Section text dark mode */
+        .dark-mode #contact h2.text-primary {
+            color: #80c4ff !important;
+        }
+        
+        .dark-mode #contact .text-muted {
+            color: #aaa !important;
+        }
+        
+        /* Popover dark mode */
+        .dark-mode #contact .btn-link .text-info {
+            color: #4ecdc4 !important;
+        }
+        
+        /* Submit button dark mode hover */
+        .dark-mode #contact .btn-info {
+            background: #0088a3 !important;
+            border-color: #0088a3 !important;
+        }
+        
+        .dark-mode #contact .btn-info:hover {
+            background: #0099b0 !important;
+            border-color: #0099b0 !important;
+        }
+        
+        /* Card hover effects dark mode */
+        .dark-mode #contact .card:hover {
+            box-shadow: 0 20px 30px rgba(0, 0, 0, 0.3) !important;
+        }
+    
+           /* Footer Dark Mode - already dark, but ensure elements are visible */
+        .dark-mode footer {
+            background: linear-gradient(135deg, #0a0f1a 0%, #0d1a25 100%) !important;
+        }
+        
+        .dark-mode footer .text-white-50 {
+            color: rgba(255,255,255,0.5) !important;
+        }
+        
+        .dark-mode footer .border-white {
+            border-color: rgba(255,255,255,0.05) !important;
+        }
+        
+        .dark-mode footer .bg-white.bg-opacity-10 {
+            background: rgba(255,255,255,0.05) !important;
+        }
+        
+        .dark-mode footer .form-control {
+            background: rgba(0,0,0,0.3) !important;
+            color: #fff !important;
+            border-color: rgba(255,255,255,0.1) !important;
+        }
+        
+        .dark-mode footer .form-control::placeholder {
+            color: #888 !important;
+        }
+        
+        .dark-mode footer .hover-link:hover {
+            color: var(--bs-info) !important;
+        }
+        
+        /* Social links dark mode */
+        .dark-mode footer .social-link .icon-box {
+            background: rgba(255,255,255,0.1) !important;
+        }
+        
+        .dark-mode footer .social-link:hover .icon-box {
+            background: var(--bs-info) !important;
+        }
+        
+        .dark-mode footer .social-link:hover i {
+            color: white !important;
+        }
+
+         /* Dark Mode Specific Variables */
+    .dark-mode {
+        --contact-gradient-start: #1a1a2e;
+        --contact-gradient-end: #16213e;
+        --card-dark-bg: rgba(30, 35, 48, 0.95);
+        --input-dark-bg: #252a3a;
+        --text-dark-primary: #e0e0e0;
+        --text-dark-secondary: #aaa;
+        --border-dark: rgba(255,255,255,0.05);
+        --icon-dark-color: #4ecdc4;
+    }
+    
+    /* Background Elements Opacity in Dark Mode */
+    .dark-mode .opacity-10 {
+        opacity: 0.05 !important;
+    }
+    
+    /* Card Styles in Dark Mode */
+    .dark-mode .modern-card {
+        background: var(--card-dark-bg) !important;
+        border: 1px solid var(--border-dark);
+    }
+    
+    /* Form Elements */
+    .dark-mode .dark-mode-input {
+        background: var(--input-dark-bg) !important;
+        color: var(--text-dark-primary) !important;
+        border: 1px solid var(--border-dark) !important;
+    }
+    
+    .dark-mode .dark-mode-input:focus {
+        background: #2a3042 !important;
+        border-color: var(--bs-info) !important;
+        box-shadow: 0 0 0 0.25rem rgba(0, 180, 216, 0.25);
+    }
+    
+    .dark-mode .dark-mode-label {
+        color: var(--text-dark-secondary) !important;
+    }
+    
+    .dark-mode .dark-mode-label i {
+        color: var(--icon-dark-color) !important;
+    }
+    
+    .dark-mode .dark-mode-icon {
+        color: var(--icon-dark-color) !important;
+    }
+    
+    /* Info Cards */
+    .dark-mode .info-card {
+        background: var(--input-dark-bg) !important;
+        border: 1px solid var(--border-dark) !important;
+    }
+    
+    .dark-mode .dark-mode-card-title {
+        color: #80c4ff !important;
+    }
+    
+    .dark-mode .dark-mode-card-text {
+        color: var(--text-dark-secondary) !important;
+    }
+    
+    /* Newsletter Card */
+    .dark-mode .newsletter-card {
+        background: linear-gradient(135deg, #1a2a3a, #0f1a2f) !important;
+        border: 1px solid var(--border-dark);
+    }
+    
+    .dark-mode .dark-mode-text-light {
+        color: rgba(255,255,255,0.6) !important;
+    }
+    
+    .dark-mode .subscribe-btn {
+        background: #0088a3 !important;
+        border-color: #0088a3 !important;
+    }
+    
+    .dark-mode .subscribe-btn:hover {
+        background: #0099b0 !important;
+    }
+    
+    .dark-mode .footer-subscribe-btn {
+        background: #0088a3 !important;
+        border-color: #0088a3 !important;
+    }
+    
+    .dark-mode .footer-subscribe-btn:hover {
+        background: #0099b0 !important;
+    }
+    
+    .dark-mode .dark-mode-footer-input {
+        background: rgba(0,0,0,0.3) !important;
+        color: #fff !important;
+        border-color: var(--border-dark) !important;
+    }
+    
+    /* Badge */
+    .dark-mode .dark-mode-badge {
+        background: rgba(0, 180, 216, 0.2) !important;
+        color: #4ecdc4 !important;
+    }
+    
+    /* Heading */
+    .dark-mode .dark-mode-heading {
+        color: #80c4ff !important;
+    }
+    
+    /* Text */
+    .dark-mode .dark-mode-text {
+        color: var(--text-dark-secondary) !important;
+    }
+    
+    /* Icon Box in Dark Mode */
+    .dark-mode .icon-box.bg-info.bg-opacity-10 {
+        background: rgba(0, 180, 216, 0.15) !important;
+    }
+    
+    .dark-mode .icon-box.bg-info.bg-opacity-10 i {
+        color: var(--icon-dark-color) !important;
+    }
+    
+    /* Floating Animation - works in both modes */
+    .floating-icon {
+        animation: float 3s ease-in-out infinite;
+    }
+    
+    @keyframes float {
+        0% { transform: translateY(0px); }
+        50% { transform: translateY(-5px); }
+        100% { transform: translateY(0px); }
+    }
+    
+    /* Social Icons Hover */
+    .social-link {
+        transition: all 0.3s ease;
+    }
+    
+    .social-link:hover .social-icon {
+        background: var(--bs-info) !important;
+        transform: translateY(-3px);
+        box-shadow: 0 10px 20px rgba(0, 180, 216, 0.3);
+    }
+    
+    /* Card Hover Effects */
+    .info-card {
+        transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    
+    .info-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 20px 30px rgba(0,0,0,0.1) !important;
+    }
+    
+    .dark-mode .info-card:hover {
+        box-shadow: 0 20px 30px rgba(0,0,0,0.3) !important;
+    }
+    
+    /* Submit Button Hover */
+    .submit-btn {
+        position: relative;
+        overflow: hidden;
+        transition: all 0.3s;
+    }
+    
+    .submit-btn:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 10px 20px rgba(0, 180, 216, 0.3);
+    }
+    
+    .submit-btn:active {
+        transform: translateY(0);
+    }
+    
+    /* Hover Overlay Effect */
+    .hover-overlay {
+        transition: opacity 0.3s ease;
+    }
+    
+    .submit-btn:hover .hover-overlay {
+        opacity: 0.2;
+    }
+    
+    /* Responsive Adjustments */
+    @media (max-width: 768px) {
+        .display-5 {
+            font-size: 2rem;
+        }
+        
+        .card-body {
+            padding: 1.5rem !important;
+        }
+        
+        .icon-box {
+            width: 45px !important;
+            height: 45px !important;
+        }
+        
+        .icon-box i {
+            font-size: 1.2rem !important;
+        }
+    }
+    
+    /* Filter Blur Utility */
+    .filter-blur-5 {
+        filter: blur(50px);
+    }
+    
+    /* Opacity Utilities */
+    .bg-opacity-20 {
+        --bs-bg-opacity: 0.2;
+    }
+    
+    .bg-opacity-10 {
+        --bs-bg-opacity: 0.1;
+    }
